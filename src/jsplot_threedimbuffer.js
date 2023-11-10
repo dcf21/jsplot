@@ -1,7 +1,7 @@
 // jsplot_threedimbuffer.js
 
 // -------------------------------------------------
-// Copyright 2020-2023 Dominic Ford.
+// Copyright 2020-2024 Dominic Ford.
 
 // This file is part of JSPlot.
 
