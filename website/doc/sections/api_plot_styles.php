@@ -29,7 +29,7 @@ function api_plot_styles($this_url)
 
     ?>
 
-    <p>
+    <p id="plot_styles">
         The table below lists the plot styles available in JSPlot. They should be selected using the
         <a href="documentation06.php#plotStyle">plotStyle</a> setting passed to a
         <a href="documentation06.php#JSPlot_DataSet"><span class="code">JSPlot_DataSet</span></a> instance.

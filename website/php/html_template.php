@@ -35,7 +35,7 @@ class HTMLtemplate
             return;
         } else if ($area == "demos") {
             array_unshift($items, ["demos/demos.php", "Demos"]);
-        } else if ($area == "search") {
+        } else if ($area == "documentation") {
             array_unshift($items, ["doc/documentation.php", "Documentation"]);
         } else if ($area == "interactive") {
             array_unshift($items, ["interactive.php", "Try it"]);
