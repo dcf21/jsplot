@@ -21,7 +21,8 @@
 // along with JSPlot.  If not, see <http://www.gnu.org/licenses/>.
 // -------------------------------------------------
 
-require "php/imports.php";
+$php_path = realpath(dirname(__FILE__)) . "/../php";
+require_once $php_path . "/imports.php";
 
 $pageInfo = [
     "pageTitle" => "A plot demonstrating the impulses plot style",

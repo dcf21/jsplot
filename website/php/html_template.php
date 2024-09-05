@@ -34,9 +34,9 @@ class HTMLtemplate
         if ($area == "home") {
             return;
         } else if ($area == "demos") {
-            array_unshift($items, ["demos.php", "Demos"]);
+            array_unshift($items, ["demos/demos.php", "Demos"]);
         } else if ($area == "search") {
-            array_unshift($items, ["documentation.php", "Documentation"]);
+            array_unshift($items, ["doc/documentation.php", "Documentation"]);
         } else if ($area == "interactive") {
             array_unshift($items, ["interactive.php", "Try it"]);
         } else if ($area == "about") {
