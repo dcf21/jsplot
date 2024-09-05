@@ -39,7 +39,9 @@ $pageInfo = [
 $pageTemplate->header($pageInfo);
 
 $this_url = "doc/documentation.php";
-contents_panel($this_url);
+$sections = [
+];
+contents_panel($this_url, $sections);
 
 echo "<hr />";
 

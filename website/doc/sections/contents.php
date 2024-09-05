@@ -24,13 +24,13 @@
 $php_path = realpath(dirname(__FILE__)) . "/../../php";
 require_once $php_path . "/imports.php";
 
-function contents_panel($this_url)
+function contents_panel($this_url, $page_sections)
 {
 
     ?>
 
-    <div>
-        <div style="float: left;">
+    <div class="contents_panel">
+        <div style="float: left; padding: 4px 25px;">
             <h3>Tutorial</h3>
             <ol>
                 <li><?php utils::link($this_url, "doc/documentation.php", "The plotting canvas"); ?></li>
@@ -40,7 +40,7 @@ function contents_panel($this_url)
                 <li><?php utils::link($this_url, "doc/documentation05.php", "Vector graphics"); ?></li>
             </ol>
         </div>
-        <div style="float: left;">
+        <div style="float: left; padding: 4px 25px;">
             <h3>API reference</h3>
             <ol>
                 <li><?php utils::link($this_url, "doc/documentation10.php", "The plotting canvas"); ?></li>
@@ -51,6 +51,18 @@ function contents_panel($this_url)
                 <li><?php utils::link($this_url, "doc/documentation15.php", "Vector graphics objects"); ?></li>
             </ol>
         </div>
+
+        <?php if (count($page_sections) > 0): ?>
+            <div style="float: left; padding: 4px 25px; border-left: 1px solid #888;">
+                <h3>Page structure</h3>
+                <ol>
+                    <?php foreach ($page_sections as $page_section): ?>
+                        <li><a href="#<?php echo $page_section[0]; ?>"><?php echo $page_section[1]; ?></a></li>
+                    <?php endforeach; ?>
+                </ol>
+            </div>
+
+        <?php endif; ?>
     </div>
 
     <div style="clear: both;"></div>

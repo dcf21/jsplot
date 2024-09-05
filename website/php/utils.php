@@ -37,6 +37,8 @@ class utils
 
     public static function link($this_url, $target, $text)
     {
+        global $const;
+
         if ($target == $this_url) {
             echo "<span class='null_link'>{$text}</span>";
         } else {
