@@ -204,12 +204,12 @@ __HTML__;
                             </a>
                         </li>
                         <li class="nav-item <?php if ($pageInfo["activeTab"] == "demos") echo "active "; ?>">
-                            <a class="nav-link" href="<?php echo $server; ?>demos.php">
+                            <a class="nav-link" href="<?php echo $server; ?>demos/demos.php">
                                 Demos
                             </a>
                         </li>
                         <li class="nav-item <?php if ($pageInfo["activeTab"] == "documentation") echo "active "; ?>">
-                            <a class="nav-link" href="<?php echo $server; ?>documentation.php">
+                            <a class="nav-link" href="<?php echo $server; ?>doc/documentation.php">
                                 Documentation
                             </a>
                         </li>
