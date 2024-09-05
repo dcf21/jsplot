@@ -48,7 +48,7 @@ $pageTemplate->header($pageInfo);
         <p>
             It was developed by
             <a href="https://dcford.org.uk/">Dominic Ford</a>,
-            with the aim of making it possible to embed scienfically-accurate charts in websites, in a style similar
+            with the aim of making it possible to embed scientifically-accurate charts in websites, in a style similar
             to that used by most scientific journals.
         </p>
         <p>
@@ -69,7 +69,7 @@ $pageTemplate->header($pageInfo);
         <p>
 
             I work at the <a href="https://www.ast.cam.ac.uk">Institute of Astronomy</a>,
-            Cambridge UK, as a software developer on the European Space Agency's
+            Cambridge UK, as a software engineer on the European Space Agency's
             <a href="https://sci.esa.int/web/plato/">PLATO</a> mission. We are responsible for developing the
             PLATO exoplanet search pipeline, which will become operational when the spacecraft launches
             in 2026.
@@ -122,7 +122,7 @@ $pageTemplate->header($pageInfo);
                     British Astronomical Association.
                 </p>
                 <p>
-                    As of December 2022, the archive contains over 65,000 images, searchable by object, object
+                    As of September 2024, the archive contains over 80,000 images, searchable by object, object
                     type, date, etc. The BAA's archives go back many decades and we are working to digitise many of
                     the older images and glass plates, with the aim of documenting how amateur astronomy has
                     changed through the 20th century.
