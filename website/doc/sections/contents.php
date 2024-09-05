@@ -29,16 +29,31 @@ function contents_panel($this_url)
 
     ?>
 
-    <ol>
-        <li><a href="documentation.php">The plotting canvas</a></li>
-        <li><b>Plotting data</b></li>
-        <li><a href="documentation03.php">Plotting functions</a></li>
-        <li><a href="documentation04.php">Vector graphics</a></li>
-        <li><a href="documentation05.php">Graph plotting styles</a></li>
-        <li><a href="documentation06.php">Graph options</a></li>
-        <li><a href="documentation07.php">Graph axis options</a></li>
-        <li><a href="documentation08.php">Vector graphics objects</a></li>
-    </ol>
+    <div>
+        <div style="float: left;">
+            <h3>Tutorial</h3>
+            <ol>
+                <li><?php utils::link($this_url, "doc/documentation.php", "The plotting canvas"); ?></li>
+                <li><?php utils::link($this_url, "doc/documentation02.php", "Plotting data"); ?></li>
+                <li><?php utils::link($this_url, "doc/documentation03.php", "Graph plotting styles"); ?></li>
+                <li><?php utils::link($this_url, "doc/documentation04.php", "Plotting functions"); ?></li>
+                <li><?php utils::link($this_url, "doc/documentation05.php", "Vector graphics"); ?></li>
+            </ol>
+        </div>
+        <div style="float: left;">
+            <h3>API reference</h3>
+            <ol>
+                <li><?php utils::link($this_url, "doc/documentation10.php", "The plotting canvas"); ?></li>
+                <li><?php utils::link($this_url, "doc/documentation11.php", "Plotting graphs"); ?></li>
+                <li><?php utils::link($this_url, "doc/documentation12.php", "Graph axis options"); ?></li>
+                <li><?php utils::link($this_url, "doc/documentation13.php", "Graph plotting styles"); ?></li>
+                <li><?php utils::link($this_url, "doc/documentation14.php", "Plotting functions"); ?></li>
+                <li><?php utils::link($this_url, "doc/documentation15.php", "Vector graphics objects"); ?></li>
+            </ol>
+        </div>
+    </div>
+
+    <div style="clear: both;"></div>
 
     <?php
 }

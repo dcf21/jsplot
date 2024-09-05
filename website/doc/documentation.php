@@ -38,14 +38,11 @@ $pageInfo = [
 
 $pageTemplate->header($pageInfo);
 
-$this_url = "{$const->server}doc/documentation.php";
+$this_url = "doc/documentation.php";
 contents_panel($this_url);
 
-?>
+echo "<hr />";
 
-    <hr/>
+echo "Introduction to the plotting canvas";
 
-    <p>Documentation lives here.</p>
-
-<?php
 $pageTemplate->footer($pageInfo);
