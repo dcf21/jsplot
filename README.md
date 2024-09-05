@@ -12,7 +12,7 @@ here: https://jsplot.dcford.org.uk/js/jsplot.min.js
 ### License
 
 This code is distributed under the Gnu General Public License (GPL v3). It is (C)
-Dominic Ford 2019 - 2021.
+Dominic Ford 2019 - 2024.
 
 ### Plotting options
 
@@ -52,4 +52,4 @@ installed via the node package manager (`npm`) as follows:
 
 ## Author
 
-JSPlot was written by [Dominic Ford](https://dcford.org.uk/) 2019-2021.
+JSPlot was written by [Dominic Ford](https://dcford.org.uk/) 2019-2024.

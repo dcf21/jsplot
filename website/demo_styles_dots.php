@@ -3,7 +3,7 @@
 // demo_styles_dots.php
 
 // -------------------------------------------------
-// Copyright 2020-2022 Dominic Ford.
+// Copyright 2020-2024 Dominic Ford.
 
 // This file is part of JSPlot.
 
