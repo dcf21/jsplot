@@ -26,6 +26,7 @@ require_once $php_path . "/imports.php";
 
 function api_jsplot_circle($this_url)
 {
+    global $const;
 
     ?>
 
@@ -75,7 +76,9 @@ function api_jsplot_circle($this_url)
         <tr>
             <td class="code">strokeColor</td>
             <td>
-                Any valid <a href="documentation08.php#JSPlot_Color"><span class="code">JSPlot_Color</span></a> instance
+                Any valid <a href="<?php echo $const->server; ?>doc/documentation15.php#JSPlot_Color">
+                    <span class="code">JSPlot_Color</span>
+                </a> instance
             </td>
             <td>
                 The color to stroke the outline of the circle
@@ -84,7 +87,9 @@ function api_jsplot_circle($this_url)
         <tr>
             <td class="code">fillColor</td>
             <td>
-                Any valid <a href="documentation08.php#JSPlot_Color"><span class="code">JSPlot_Color</span></a> instance
+                Any valid <a href="<?php echo $const->server; ?>doc/documentation15.php#JSPlot_Color">
+                    <span class="code">JSPlot_Color</span>
+                </a> instance
             </td>
             <td>
                 The color to fill the interior of the circle

@@ -26,6 +26,7 @@ require_once $php_path . "/imports.php";
 
 function api_jsplot_dataset($this_url)
 {
+    global $const;
 
     ?>
 
@@ -34,7 +35,10 @@ function api_jsplot_dataset($this_url)
     <p>
         Instances of the <span class="code">JSPlot_DataSet</span> class are used to add datasets to graphs.
         An array of such instances should be passed to the <span class="code">datasets</span> argument of
-        the <a href="documentation06.php#JSPlot_Graph"><span class="code">JSPlot_Graph</span></a> constructor.
+        the
+        <a href="<?php echo $const->server; ?>doc/documentation11.php#JSPlot_Graph">
+            <span class="code">JSPlot_Graph</span>
+        </a> constructor.
     </p>
     <p class="code">
         my_dataset = new JSPlot_DataSet(title, styling, data, update_callback);
@@ -110,7 +114,10 @@ function api_jsplot_dataset($this_url)
         <tr>
             <td class="code">color</td>
             <td>
-                Any valid <a href="documentation08.php#JSPlot_Color"><span class="code">JSPlot_Color</span></a> instance
+                Any valid
+                <a href="<?php echo $const->server; ?>doc/documentation15.php#JSPlot_Color">
+                    <span class="code">JSPlot_Color</span>
+                </a> instance
             </td>
             <td>
                 The color to use when drawing each data point. If null, then a sequence of colors is automatically
@@ -120,11 +127,14 @@ function api_jsplot_dataset($this_url)
         <tr>
             <td class="code">fillColor</td>
             <td>
-                Any valid <a href="documentation08.php#JSPlot_Color"><span class="code">JSPlot_Color</span></a> instance
+                Any valid
+                <a href="<?php echo $const->server; ?>doc/documentation15.php#JSPlot_Color">
+                    <span class="code">JSPlot_Color</span>
+                </a> instance
             </td>
             <td>
                 The color to use when filling each data point. This setting is not used by all
-                <a href="documentation04.php">plot styles</a>.
+                <a href="<?php echo $const->server; ?>doc/documentation13.php">plot styles</a>.
             </td>
         </tr>
         <tr id="plotStyle">
@@ -134,7 +144,8 @@ function api_jsplot_dataset($this_url)
             </td>
             <td>
                 The style to use when plotting this data set. See
-                <a href="documentation04.php">this page</a> for a complete list of the available styles.
+                <a href="<?php echo $const->server; ?>doc/documentation13.php">this page</a>
+                for a complete list of the available styles.
             </td>
         </tr>
         <tr>
@@ -144,7 +155,8 @@ function api_jsplot_dataset($this_url)
             </td>
             <td>
                 The style of line (e.g. solid, dotted, dashed) to use when plotting this data set. See
-                <a href="documentation04.php">this page</a> for a complete list of the available styles.
+                <a href="<?php echo $const->server; ?>doc/documentation13.php">this page</a>
+                for a complete list of the available styles.
             </td>
         </tr>
         <tr>
@@ -154,7 +166,8 @@ function api_jsplot_dataset($this_url)
             </td>
             <td>
                 The style of points (e.g. circles, squares, triangles) to use when plotting this data set. See
-                <a href="documentation04.php">this page</a> for a complete list of the available styles.
+                <a href="<?php echo $const->server; ?>doc/documentation13.php">this page</a>
+                for a complete list of the available styles.
             </td>
         </tr>
         <tr>

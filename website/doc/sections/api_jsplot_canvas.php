@@ -26,6 +26,7 @@ require_once $php_path . "/imports.php";
 
 function api_jsplot_canvas($this_url)
 {
+    global $const;
 
     ?>
 
@@ -60,12 +61,23 @@ function api_jsplot_canvas($this_url)
             <td>
                 <p>
                     An associative array of items to put on the canvas. These should be instances of the
-                    <a href="documentation06.php#JSPlot_Graph"><span class="code">JSPlot_Graph</span></a>,
-                    <a href="documentation08.php#JSPlot_Arrow"><span class="code">JSPlot_Arrow</span></a>,
-                    <a href="documentation08.php#JSPlot_Circle"><span class="code">JSPlot_Circle</span></a>,
-                    <a href="documentation08.php#JSPlot_Ellipse"><span class="code">JSPlot_Ellipse</span></a>,
-                    <a href="documentation08.php#JSPlot_Rectangle"><span class="code">JSPlot_Rectangle</span></a> or
-                    <a href="documentation08.php#JSPlot_Text"><span class="code">JSPlot_Text</span></a> classes.
+                    <a href="<?php echo $const->server; ?>doc/documentation11.php#JSPlot_Graph">
+                        <span class="code">JSPlot_Graph</span>
+                    </a>,
+                    <a href="<?php echo $const->server; ?>doc/documentation15.php#JSPlot_Arrow">
+                        <span class="code">JSPlot_Arrow</span>
+                    </a>,
+                    <a href="<?php echo $const->server; ?>doc/documentation15.php#JSPlot_Circle">
+                        <span class="code">JSPlot_Circle</span>
+                    </a>,
+                    <a href="<?php echo $const->server; ?>doc/documentation15.php#JSPlot_Ellipse">
+                        <span class="code">JSPlot_Ellipse</span>
+                    </a>,
+                    <a href="<?php echo $const->server; ?>doc/documentation15.php#JSPlot_Rectangle">
+                        <span class="code">JSPlot_Rectangle</span>
+                    </a> or
+                    <a href="<?php echo $const->server; ?>doc/documentation15.php#JSPlot_Text">
+                        <span class="code">JSPlot_Text</span></a> classes.
                 </p>
                 <p>
                     The key associated with each member of the associated array may subsequently be used to remove
@@ -182,12 +194,24 @@ function api_jsplot_canvas($this_url)
                 </p>
                 <p>
                     The <span class="code">item</span> argument should be an instance of the
-                    <a href="documentation06.php#JSPlot_Graph"><span class="code">JSPlot_Graph</span></a>,
-                    <a href="documentation08.php#JSPlot_Arrow"><span class="code">JSPlot_Arrow</span></a>,
-                    <a href="documentation08.php#JSPlot_Circle"><span class="code">JSPlot_Circle</span></a>,
-                    <a href="documentation08.php#JSPlot_Ellipse"><span class="code">JSPlot_Ellipse</span></a>,
-                    <a href="documentation08.php#JSPlot_Rectangle"><span class="code">JSPlot_Rectangle</span></a> or
-                    <a href="documentation08.php#JSPlot_Text"><span class="code">JSPlot_Text</span></a> classes.
+                    <a href="<?php echo $const->server; ?>doc/documentation11.php#JSPlot_Graph">
+                        <span class="code">JSPlot_Graph</span>
+                    </a>,
+                    <a href="<?php echo $const->server; ?>doc/documentation15.php#JSPlot_Arrow">
+                        <span class="code">JSPlot_Arrow</span>
+                    </a>,
+                    <a href="<?php echo $const->server; ?>doc/documentation15.php#JSPlot_Circle">
+                        <span class="code">JSPlot_Circle</span>
+                    </a>,
+                    <a href="<?php echo $const->server; ?>doc/documentation15.php#JSPlot_Ellipse">
+                        <span class="code">JSPlot_Ellipse</span>
+                    </a>,
+                    <a href="<?php echo $const->server; ?>doc/documentation15.php#JSPlot_Rectangle">
+                        <span class="code">JSPlot_Rectangle</span>
+                    </a> or
+                    <a href="<?php echo $const->server; ?>doc/documentation15.php#JSPlot_Text">
+                        <span class="code">JSPlot_Text</span>
+                    </a> classes.
                 </p>
             </td>
         </tr>

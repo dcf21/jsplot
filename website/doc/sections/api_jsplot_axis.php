@@ -26,6 +26,7 @@ require_once $php_path . "/imports.php";
 
 function api_jsplot_axis($this_url)
 {
+    global $const;
 
     ?>
 
@@ -35,10 +36,14 @@ function api_jsplot_axis($this_url)
         Instances of the <span class="code">JSPlot_Axis</span> class are used to configure the axes associated with
         a graph. You should never normally need to instantiate this class yourself, since axes are already
         instantiated by the
-        <a href="documentation06.php#JSPlot_Graph"><span class="code">JSPlot_Graph</span></a> class.
+        <a href="<?php echo $const->server; ?>doc/documentation11.php#JSPlot_Graph">
+            <span class="code">JSPlot_Graph</span>
+        </a> class.
         However, you can configure the <a href="#JSPlot_Axis_settings">settings</a>associated with each axis
         by passing the <a href="documentation06.php#config_x1_axis">appropriate settings</a> to the
-        <a href="documentation06.php#JSPlot_Graph"><span class="code">JSPlot_Graph</span></a> instance.
+        <a href="<?php echo $const->server; ?>doc/documentation11.php#JSPlot_Graph">
+            <span class="code">JSPlot_Graph</span>
+        </a> instance.
     </p>
 
     <p class="code">
@@ -57,7 +62,9 @@ function api_jsplot_axis($this_url)
         <tr>
             <td class="code">graph</td>
             <td>
-                <a href="documentation06.php#JSPlot_Graph"><span class="code">JSPlot_Graph</span></a> instance
+                <a href="<?php echo $const->server; ?>doc/documentation11.php#JSPlot_Graph">
+                    <span class="code">JSPlot_Graph</span>
+                </a> instance
             </td>
             <td>
                 <p>
@@ -220,7 +227,9 @@ function api_jsplot_axis($this_url)
                 that the
                 <a href="documentation06.php#JSPlot_Graph_interactiveMode"><span class="code">interactiveMode</span></a>
                 setting on the
-                <a href="documentation06.php#JSPlot_Graph"><span class="code">JSPlot_Graph</span></a> instance
+                <a href="<?php echo $const->server; ?>doc/documentation11.php#JSPlot_Graph">
+                    <span class="code">JSPlot_Graph</span>
+                </a> instance
                 is also set to <span class="code">pan</span>).
                 Default: <span class="code">false</span>
             </td>

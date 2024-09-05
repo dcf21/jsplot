@@ -24,6 +24,7 @@
 $php_path = realpath(dirname(__FILE__)) . "/../php";
 require_once $php_path . "/imports.php";
 require_once $php_path . "/../doc/sections/contents.php";
+require_once $php_path . "/../doc/sections/tutorial_vector_graphics.php";
 
 $pageInfo = [
     "pageTitle" => "JSPlot Documentation: The plotting canvas",
@@ -46,5 +47,7 @@ contents_panel($this_url, $sections);
 echo "<hr />";
 
 echo "Introduction to the plotting canvas";
+
+tutorial_vector_graphics($this_url);
 
 $pageTemplate->footer($pageInfo);

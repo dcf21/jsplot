@@ -26,6 +26,7 @@ require_once $php_path . "/imports.php";
 
 function api_jsplot_label_text($this_url)
 {
+    global $const;
 
     ?>
 
@@ -77,7 +78,10 @@ function api_jsplot_label_text($this_url)
         <tr>
             <td class="code">axis_x</td>
             <td>
-                Any valid <a href="documentation07.php#JSPlot_Axis"><span class="code">JSPlot_Axis</span></a> instance
+                Any valid
+                <a href="<?php echo $const->server; ?>doc/documentation12.php#JSPlot_Axis">
+                    <span class="code">JSPlot_Axis</span>
+                </a> instance
             </td>
             <td>
                 The horizontal axis along which the position of this text label is specified.
@@ -86,7 +90,10 @@ function api_jsplot_label_text($this_url)
         <tr>
             <td class="code">axis_y</td>
             <td>
-                Any valid <a href="documentation07.php#JSPlot_Axis"><span class="code">JSPlot_Axis</span></a> instance
+                Any valid
+                <a href="<?php echo $const->server; ?>doc/documentation12.php#JSPlot_Axis">
+                    <span class="code">JSPlot_Axis</span>
+                </a> instance
             </td>
             <td>
                 The vertical axis along which the position of this text label is specified.
@@ -95,7 +102,10 @@ function api_jsplot_label_text($this_url)
         <tr>
             <td class="code">axis_z</td>
             <td>
-                Any valid <a href="documentation07.php#JSPlot_Axis"><span class="code">JSPlot_Axis</span></a> instance
+                Any valid
+                <a href="<?php echo $const->server; ?>doc/documentation12.php#JSPlot_Axis">
+                    <span class="code">JSPlot_Axis</span>
+                </a> instance
             </td>
             <td>
                 The Z-axis along which the position of this text label is specified (3D plots only).
@@ -104,7 +114,10 @@ function api_jsplot_label_text($this_url)
         <tr>
             <td class="code">color</td>
             <td>
-                Any valid <a href="documentation08.php#JSPlot_Color"><span class="code">JSPlot_Color</span></a> instance
+                Any valid
+                <a href="<?php echo $const->server; ?>doc/documentation15.php#JSPlot_Color">
+                    <span class="code">JSPlot_Color</span>
+                </a> instance
             </td>
             <td>
                 The color of this text label.
@@ -156,8 +169,8 @@ function api_jsplot_label_text($this_url)
             </td>
             <td>
                 The horizontal alignment of this label, relative to the specified position.
-                Options: <span class="code">left</span>, <span class="code">center</span>, <span
-                        class="code">right</span>.
+                Options: <span class="code">left</span>, <span class="code">center</span>,
+                <span class="code">right</span>.
                 Default: <span class="code">center</span>.
             </td>
         </tr>
@@ -185,8 +198,8 @@ function api_jsplot_label_text($this_url)
             </td>
             <td>
                 The vertical alignment of this label, relative to the specified position.
-                Options: <span class="code">top</span>, <span class="code">center</span>, <span
-                        class="code">bottom</span>.
+                Options: <span class="code">top</span>, <span class="code">center</span>,
+                <span class="code">bottom</span>.
                 Default: <span class="code">center</span>.
             </td>
         </tr>

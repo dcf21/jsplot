@@ -26,6 +26,7 @@ require_once $php_path . "/imports.php";
 
 function api_jsplot_color($this_url)
 {
+    global $const;
 
     ?>
 

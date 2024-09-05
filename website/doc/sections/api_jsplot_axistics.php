@@ -26,6 +26,7 @@ require_once $php_path . "/imports.php";
 
 function api_jsplot_axistics($this_url)
 {
+    global $const;
 
     ?>
 
@@ -34,7 +35,9 @@ function api_jsplot_axistics($this_url)
     <p>
         The following configuration parameters can be passed in an associative array to the
         <span class="code">ticks</span> and <span class="code">ticksMinor</span> settings of
-        <a href="documentation06.php#JSPlot_Graph"><span class="code">JSPlot_Graph</span></a> instances:
+        <a href="<?php echo $const->server; ?>doc/documentation11.php#JSPlot_Graph">
+            <span class="code">JSPlot_Graph</span>
+        </a> instances:
     </p>
 
     <table class="bordered stripy api_ref">

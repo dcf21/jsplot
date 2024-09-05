@@ -26,6 +26,7 @@ require_once $php_path . "/imports.php";
 
 function api_jsplot_function_evaluator($this_url)
 {
+    global $const;
 
     ?>
     <h5 id="JSPlot_FunctionEvaluator"><span class="code">JSPlot_FunctionEvaluator</span> class: API reference</h5>
@@ -33,7 +34,9 @@ function api_jsplot_function_evaluator($this_url)
     <p>
         Instances of the <span class="code">JSPlot_FunctionEvaluator</span> class are used to automatically generate
         datasets (instances of the
-        <a href="documentation06.php#JSPlot_DataSet"><span class="code">JSPlot_DataSet</span></a> class)
+        <a href="<?php echo $const->server; ?>doc/documentation11.php#JSPlot_DataSet">
+            <span class="code">JSPlot_DataSet</span>
+        </a> class)
         by evaluating Javascript functions.
     </p>
 
@@ -87,7 +90,9 @@ function api_jsplot_function_evaluator($this_url)
     <p>
         Once instantiated, the following methods of the
         <span class="code">JSPlot_FunctionEvaluator</span> class can be used to generate
-        <a href="documentation06.php#JSPlot_DataSet"><span class="code">JSPlot_DataSet</span></a> instances:
+        <a href="<?php echo $const->server; ?>doc/documentation11.php#JSPlot_DataSet">
+            <span class="code">JSPlot_DataSet</span>
+        </a> instances:
     </p>
 
     <table class="bordered stripy api_ref">

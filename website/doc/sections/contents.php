@@ -26,6 +26,7 @@ require_once $php_path . "/imports.php";
 
 function contents_panel($this_url, $page_sections)
 {
+    global $const;
 
     ?>
 

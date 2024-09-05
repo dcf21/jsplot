@@ -26,6 +26,7 @@ require_once $php_path . "/imports.php";
 
 function api_jsplot_graph($this_url)
 {
+    global $const;
 
     ?>
 
@@ -57,7 +58,9 @@ function api_jsplot_graph($this_url)
             <td>
                 <p>
                     An array of datasets to plot onto the graph. These should be instances of the
-                    <a href="documentation06.php#JSPlot_DataSet"><span class="code">JSPlot_DataSet</span></a> class.
+                    <a href="<?php echo $const->server; ?>doc/documentation11.php#JSPlot_DataSet">
+                        <span class="code">JSPlot_DataSet</span>
+                    </a> class.
                 </p>
             </td>
         </tr>
@@ -90,9 +93,13 @@ function api_jsplot_graph($this_url)
             <td class="code">annotations</td>
             <td>
                 An array of
-                <a href="documentation06.php#JSPlot_Label_Arrow"><span class="code">JSPlot_Label_Arrow</span></a>
+                <a href="<?php echo $const->server; ?>doc/documentation11.php#JSPlot_Label_Arrow">
+                    <span class="code">JSPlot_Label_Arrow</span>
+                </a>
                 and/or
-                <a href="documentation06.php#JSPlot_Label_Text"><span class="code">JSPlot_Label_Text</span></a>
+                <a href="<?php echo $const->server; ?>doc/documentation11.php#JSPlot_Label_Text">
+                    <span class="code">JSPlot_Label_Text</span>
+                </a>
                 instances.
             </td>
             <td>
@@ -118,7 +125,10 @@ function api_jsplot_graph($this_url)
         <tr>
             <td class="code">axesColor</td>
             <td>
-                Any valid <a href="documentation08.php#JSPlot_Color"><span class="code">JSPlot_Color</span></a> instance
+                Any valid
+                <a href="<?php echo $const->server; ?>doc/documentation15.php#JSPlot_Color">
+                    <span class="code">JSPlot_Color</span>
+                </a> instance
             </td>
             <td>
                 The color of the axes of the graph
@@ -172,7 +182,10 @@ function api_jsplot_graph($this_url)
         <tr>
             <td class="code">gridMajorColor</td>
             <td>
-                Any valid <a href="documentation08.php#JSPlot_Color"><span class="code">JSPlot_Color</span></a> instance
+                Any valid
+                <a href="<?php echo $const->server; ?>doc/documentation15.php#JSPlot_Color">
+                    <span class="code">JSPlot_Color</span>
+                </a> instance
             </td>
             <td>
                 The color of the major grid lines drawn behind the graph
@@ -181,7 +194,10 @@ function api_jsplot_graph($this_url)
         <tr>
             <td class="code">gridMinorColor</td>
             <td>
-                Any valid <a href="documentation08.php#JSPlot_Color"><span class="code">JSPlot_Color</span></a> instance
+                Any valid
+                <a href="<?php echo $const->server; ?>doc/documentation15.php#JSPlot_Color">
+                    <span class="code">JSPlot_Color</span>
+                </a> instance
             </td>
             <td>
                 The color of the minor grid lines drawn behind the graph
@@ -250,7 +266,10 @@ function api_jsplot_graph($this_url)
         <tr>
             <td class="code">textColor</td>
             <td>
-                Any valid <a href="documentation08.php#JSPlot_Color"><span class="code">JSPlot_Color</span></a> instance
+                Any valid
+                <a href="<?php echo $const->server; ?>doc/documentation15.php#JSPlot_Color">
+                    <span class="code">JSPlot_Color</span>
+                </a> instance
             </td>
             <td>
                 The color of the text labels associated with a graph
@@ -319,7 +338,9 @@ function api_jsplot_graph($this_url)
             <td>Array</td>
             <td>
                 An array of settings to pass to the bottom horizontal axis's
-                <a href="documentation07.php#JSPlot_Axis"><span class="code">JSPlot_Axis</span></a> instance
+                <a href="<?php echo $const->server; ?>doc/documentation12.php#JSPlot_Axis">
+                    <span class="code">JSPlot_Axis</span>
+                </a> instance
             </td>
         </tr>
         <tr>
@@ -327,7 +348,9 @@ function api_jsplot_graph($this_url)
             <td>Array</td>
             <td>
                 An array of settings to pass to the top horizontal axis's
-                <a href="documentation07.php#JSPlot_Axis"><span class="code">JSPlot_Axis</span></a> instance
+                <a href="<?php echo $const->server; ?>doc/documentation12.php#JSPlot_Axis">
+                    <span class="code">JSPlot_Axis</span>
+                </a> instance
             </td>
         </tr>
         <tr>
@@ -335,7 +358,9 @@ function api_jsplot_graph($this_url)
             <td>Array</td>
             <td>
                 An array of settings to pass to the left vertical axis's
-                <a href="documentation07.php#JSPlot_Axis"><span class="code">JSPlot_Axis</span></a> instance
+                <a href="<?php echo $const->server; ?>doc/documentation12.php#JSPlot_Axis">
+                    <span class="code">JSPlot_Axis</span>
+                </a> instance
             </td>
         </tr>
         <tr>
@@ -343,7 +368,9 @@ function api_jsplot_graph($this_url)
             <td>Array</td>
             <td>
                 An array of settings to pass to the right vertical axis's
-                <a href="documentation07.php#JSPlot_Axis"><span class="code">JSPlot_Axis</span></a> instance
+                <a href="<?php echo $const->server; ?>doc/documentation12.php#JSPlot_Axis">
+                    <span class="code">JSPlot_Axis</span>
+                </a> instance
             </td>
         </tr>
         <tr>
@@ -351,7 +378,9 @@ function api_jsplot_graph($this_url)
             <td>Array</td>
             <td>
                 An array of settings to pass to the front z-axis's
-                <a href="documentation07.php#JSPlot_Axis"><span class="code">JSPlot_Axis</span></a> instance
+                <a href="<?php echo $const->server; ?>doc/documentation12.php#JSPlot_Axis">
+                    <span class="code">JSPlot_Axis</span>
+                </a> instance
                 (3D plots only)
             </td>
         </tr>
@@ -360,7 +389,9 @@ function api_jsplot_graph($this_url)
             <td>Array</td>
             <td>
                 An array of settings to pass to the back z-axis's
-                <a href="documentation07.php#JSPlot_Axis"><span class="code">JSPlot_Axis</span></a> instance
+                <a href="<?php echo $const->server; ?>doc/documentation12.php#JSPlot_Axis">
+                    <span class="code">JSPlot_Axis</span>
+                </a> instance
                 (3D plots only)
             </td>
         </tr>

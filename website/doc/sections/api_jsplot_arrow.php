@@ -26,6 +26,7 @@ require_once $php_path . "/imports.php";
 
 function api_jsplot_arrow($this_url)
 {
+    global $const;
 
     ?>
 
@@ -93,7 +94,10 @@ function api_jsplot_arrow($this_url)
         <tr>
             <td class="code">color</td>
             <td>
-                Any valid <a href="documentation08.php#JSPlot_Color"><span class="code">JSPlot_Color</span></a> instance
+                Any valid
+                <a href="<?php echo $const->server; ?>doc/documentation15.php#JSPlot_Color">
+                    <span class="code">JSPlot_Color</span>
+                </a> instance
             </td>
             <td>
                 The color of the arrow or line

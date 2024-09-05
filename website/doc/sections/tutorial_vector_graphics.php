@@ -26,17 +26,25 @@ require_once $php_path . "/imports.php";
 
 function tutorial_vector_graphics($this_url)
 {
+    global $const;
 
     ?>
 
     <p>
         JSPlot supports some basic vector graphics objects, which can be added to the drawing canvas alongside
         charts. This page provides an API reference for the classes used to create vector graphics objects. See
-        the API reference for the <a href="documentation.php#JSPlot_Canvas"><span class="code">JSPlot_Canvas</span></a>
+        the API reference for the
+        <a href="<?php echo $const->server; ?>doc/documentation10.php#JSPlot_Canvas">
+            <span class="code">JSPlot_Canvas</span>
+        </a>
         class for details of how to render these objects onto a drawing canvas.
     </p>
     <p>
-        Also see <a href="demo_vector_graphics.php">this example</a> for a demonstration of these classes in use.
+        Also see
+        <a href="<?php echo $const->server; ?>demos/demo_vector_graphics.php">
+            this example
+        </a>
+        for a demonstration of these classes in use.
     </p>
 
     <?php
