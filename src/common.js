@@ -21,6 +21,11 @@
 
 // Common functions
 
+/**
+ * Pad an integer string with zeros to a minimum of two characters
+ * @param i - The integer to represent as a string
+ * @returns {string} - Output string representation of the integer
+ */
 function padStr(i) {
     return (i < 10) ? "0" + i : "" + i;
 }
@@ -88,7 +93,7 @@ function toInt(value) {
 
 /**
  * Fetch the position of the pointer relative to a parent element
- * @param e - Javascript event discriptor from which to extract pointer position
+ * @param e - Javascript event descriptor from which to extract pointer position
  * @param name - The jQuery element relative to which we measure pointer position
  * @returns {number[]} - Array of two numbers representing the pixel position of the pointer
  */
