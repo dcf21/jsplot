@@ -3,7 +3,7 @@
 // api_jsplot_color.php
 
 // -------------------------------------------------
-// Copyright 2020-2024 Dominic Ford.
+// Copyright 2020-2025 Dominic Ford.
 
 // This file is part of JSPlot.
 
