@@ -37,8 +37,8 @@ class local_mods
     public static function extra_headers()
     {
         ?>
-        <!-- Global site tag (gtag.js) - Google Analytics -->
-        <script async src="https://www.googletagmanager.com/gtag/js?id=UA-22395429-9"></script>
+        <!-- Google tag (gtag.js) -->
+        <script async src="https://www.googletagmanager.com/gtag/js?id=G-R9CNF8VFRT"></script>
         <script>
             window.dataLayer = window.dataLayer || [];
 
@@ -47,7 +47,8 @@ class local_mods
             }
 
             gtag('js', new Date());
-            gtag('config', 'UA-22395429-9');
+
+            gtag('config', 'G-R9CNF8VFRT');
         </script>
         <?php
     }
