@@ -95,6 +95,52 @@ $pageTemplate->header($pageInfo);
 
         </p>
 
+        <h5>Books</h5>
+
+        <p>
+            Below are a selection of books I have authored or co-authored. Click on the covers for more details:
+        </p>
+
+        <div class="book_index">
+            <div class="book_item">
+                <a target="_blank"
+                   href="https://harpercollins.co.uk/products/night-sky-almanac-2026-a-stargazers-guide-radmila-topalovicdominic-ford?variant=53510396412283">
+                    <img src="https://dcford.org.uk/images/book_2025_almanac.jpg" alt="Night Sky Almanac, 2026"/>
+                </a>
+                <p>Night Sky Almanac, 2026</p>
+            </div>
+            <div class="book_item">
+                <a target="_blank"
+                   href="https://harpercollins.co.uk/products/2026-guide-to-the-night-sky-a-month-by-month-guide-to-exploring-the-skies-above-britain-and-ireland-radmila-topalovicdr-dominic-ford?variant=53510393364859">
+                    <img src="https://dcford.org.uk/images/book_2025_uk.jpg" alt="Night Sky Guide (UK), 2026"/>
+                </a>
+                <p>Night Sky Guide (UK), 2026</p>
+            </div>
+            <div class="book_item">
+                <a target="_blank"
+                   href="https://harpercollins.co.uk/products/2026-guide-to-the-night-sky-a-month-by-month-guide-to-exploring-the-skies-above-north-america-radmila-topalovicdr-dominic-ford?variant=53510395462011">
+                    <img src="https://dcford.org.uk/images/book_2025_us.jpg" alt="Night Sky Guide (US), 2026"/>
+                </a>
+                <p>Night Sky Guide (US), 2026</p>
+            </div>
+            <div class="book_item">
+                <a target="_blank"
+                   href="https://harpercollins.co.uk/products/2026-guide-to-the-night-sky-southern-hemisphere-a-month-by-month-guide-to-exploring-the-skies-above-australia-new-zealand-and-south-africa-radmila-topalovicdominic-ford-1?variant=53510393004411">
+                    <img src="https://dcford.org.uk/images/book_2025_sh.jpg" alt="Night Sky Guide (South), 2026"/>
+                </a>
+                <p>Night Sky Guide (South), 2026</p>
+            </div>
+            <div class="book_item">
+                <a target="_blank"
+                   href="https://www.abebooks.co.uk/9781493906284/Observers-Guide-Planetary-Motion-Explaining-1493906283/plp">
+                    <img src="https://dcford.org.uk/images/book_2014.jpg"
+                         alt="Observer's Guide to Planetary Motion, 2014"/>
+                </a>
+                <p>Observer's Guide to Planetary Motion, 2014</p>
+            </div>
+        </div>
+        <div style="clear: both;"></div>
+
         <h5>Amateur astronomy projects</h5>
 
         <ul style="margin:30px 20px">
@@ -105,15 +151,14 @@ $pageTemplate->header($pageInfo);
                     </a>
                 </b>
                 &ndash;
-                A guide to what's visible in the night sky, automatically tailored to wherever you happen to live
-                on Earth. As well as a planetarium and charts/tables for individual objects, the site has now grown
-                to include an extensive searchable catalogue of astronomical events spanning the years from 1950 to
-                2300.
+                A guide to what's visible in the night sky, customised to wherever you live on Earth. The site has
+                grown to include an extensive searchable catalogue of astronomical events spanning the years
+                1950 to 2300, as well as a planetarium and charts/tables for individual objects.
             </li>
             <li>
                 <p>
                     <b>
-                        <a href="https://britastro.org/observations">
+                        <a href="https://britastro.org/observations/?library=0&sort_order=0">
                             Astrophotography archive
                         </a>
                     </b>
@@ -122,7 +167,7 @@ $pageTemplate->header($pageInfo);
                     British Astronomical Association.
                 </p>
                 <p>
-                    As of September 2024, the archive contains over 80,000 images, searchable by object, object
+                    As of March 2025, the archive contains over 85,000 images, searchable by object, object
                     type, date, etc. The BAA's archives go back many decades and we are working to digitise many of
                     the older images and glass plates, with the aim of documenting how amateur astronomy has
                     changed through the 20th century.
