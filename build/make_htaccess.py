@@ -23,11 +23,28 @@
 import os
 
 
-def make_htaccess(dirpath, force_https = False):
-    out = open(os.path.join(dirpath, ".htaccess"), "w")
+def make_htaccess(dir_path: str, server: str,
+                  allow_cross_origin: bool = False,
+                  force_https: bool = True
+                  ) -> None:
+    """
+    Make .htaccess file for a directory.
 
-    if force_https:
-        force_https = """
+    :param dir_path:
+        The directory path relative to the website root.
+    :param server:
+        The hostname of the server we will serve this webspace from.
+    :param allow_cross_origin:
+        If true, then .htaccess files are generated that permit cross-origin (CORS) requests
+    :param force_https:
+        If true, then http requests are redirected to https
+    :return:
+        None
+    """
+
+    # If hostname uses https, then redirect http requests to https
+    if server.startswith("https") and force_https:
+        force_https: str = """
 RewriteCond %{HTTPS} !=on
 RewriteCond %{REQUEST_URI} !google97b1895dd6619486.html
 RewriteCond %{REQUEST_URI} !^/.well-known/
@@ -36,7 +53,20 @@ RewriteRule ^/?(.*) https://%{SERVER_NAME}/$1 [R,L]
     else:
         force_https = ""
 
-    out.write("""\
+    # Write CORS headers
+    if allow_cross_origin:
+        cors_headers: str = """
+<IfModule mod_headers.c>
+    Header set Access-Control-Allow-Origin "*"
+</IfModule>
+"""
+    else:
+        cors_headers = ""
+
+    with open(os.path.join(dir_path, ".htaccess"), "w") as out:
+
+        # Standard Apache settings, plus redirects to catch alternative hostnames
+        out.write("""\
 Options +Indexes
 DirectoryIndex index.php
 AddType application/pdf .pdf
@@ -49,7 +79,8 @@ AddHandler cgi-script .php
 Options +ExecCGI
 RewriteEngine on
 
-"""+force_https+"""
+{https_rules}
+{cors_rules}
 
 ####################
 # GZIP COMPRESSION #
@@ -75,5 +106,4 @@ Header append Vary User-Agent env=!dont-vary
   ExpiresByType application/javascript "access plus 60 minutes"
   ExpiresByType text/xml "access plus 60 minutes"
 </IfModule>
-""")
-    out.close()
+""".format(https_rules=force_https, cors_rules=cors_headers))
