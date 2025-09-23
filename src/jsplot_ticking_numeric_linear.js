@@ -47,13 +47,19 @@ JSPlot_TickingNumericLinear.prototype.process = function () {
         if (hard_min_set) {
             axis_min_data = this.axis.workspace.minHard;
         } else if (this.axis.workspace.minUsed !== null) {
-            axis_min_data = this.axis.workspace.minUsed;
+            axis_min_data = (this.axis.workspace.minUsed -
+                this.axis.dataMarginAbsolute -
+                this.axis.dataMarginFraction * (this.axis.workspace.maxUsed - this.axis.workspace.minUsed)
+            );
         }
 
         if (hard_max_set) {
             axis_max_data = this.axis.workspace.maxHard;
         } else if (this.axis.workspace.maxUsed !== null) {
-            axis_max_data = this.axis.workspace.maxUsed;
+            axis_max_data = (this.axis.workspace.maxUsed +
+                this.axis.dataMarginAbsolute +
+                this.axis.dataMarginFraction * (this.axis.workspace.maxUsed - this.axis.workspace.minUsed)
+            );
         } else if (axis_min_data !== null) {
             axis_max_data = axis_min_data + 20;
         } else {
@@ -381,8 +387,8 @@ JSPlot_TickingNumericLinear.prototype.numeric_display = function (input) {
 
     // Remove 1× from the beginning of 1×10²
     output = output_1 + output_2;
-    if (output.substr(0,2) === "1×") {
-        output = output.substr(2, output.length-2);
+    if (output.substr(0, 2) === "1×") {
+        output = output.substr(2, output.length - 2);
     }
 
     return output;

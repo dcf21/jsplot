@@ -140,6 +140,34 @@ function api_jsplot_axis($this_url)
             </td>
         </tr>
         <tr>
+            <td class="code">dataMarginAbsolute</td>
+            <td>Number</td>
+            <td>
+                Indicates that the range of the axis will include the specified margin around the outermost data
+                points when set to autoscale. Default: 0.
+            </td>
+        </tr>
+        <tr>
+            <td class="code">dataMarginFraction</td>
+            <td>Number</td>
+            <td>
+                Indicates that the range of the axis, when set to autoscale, will include an additional margin of
+                the specified fraction of the full spread of the data, beyond the outermost data points. Default: 0.
+            </td>
+        </tr>
+        <tr>
+            <td class="code">dataRangeSigmaClip</td>
+            <td>Number</td>
+            <td>
+                If non-null, then this setting indicates that the data on the axis will be sigma-clipped before the
+                axis is auto-scaled to include the full range of the data points. That is, the mean and standard
+                deviation of the data points plotted against the axis are calculated, and any points that are more
+                than the specified number of standard deviations away from the mean are rejected. The axis is then
+                autoscaled to show the remaining data points. This stops outlier points from being included in the
+                autoscaled axis range. Default: null.
+            </td>
+        </tr>
+        <tr>
             <td class="code">dataType</td>
             <td>String</td>
             <td>

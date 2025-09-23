@@ -50,6 +50,12 @@ function JSPlot_Axis(graph, axis_name, enabled, settings) {
     this.min = null;
     /** @type {?number} */
     this.max = null;
+    /** @type {number} */
+    this.dataMarginAbsolute = 0;
+    /** @type {number} */
+    this.dataMarginFraction = 0;
+    /** @type {?number} */
+    this.dataRangeSigmaClip = null;
     /** @type {string} */
     this.data_type = 'numeric';  // options are 'numeric', 'timestamp'
     /** @type {boolean} */
@@ -98,6 +104,15 @@ JSPlot_Axis.prototype.configure = function (settings) {
                 break;
             case "atZero":
                 self.atZero = value;
+                break;
+            case "dataMarginAbsolute":
+                self.dataMarginAbsolute = value;
+                break;
+            case "dataMarginFraction":
+                self.dataMarginFraction = value;
+                break;
+            case "dataRangeSigmaClip":
+                self.dataRangeSigmaClip = value;
                 break;
             case "dataType":
                 self.data_type = value;
@@ -179,6 +194,8 @@ JSPlot_Axis.prototype.cleanWorkspace = function () {
     this.workspace.minUsed = null;
     /** @type {?boolean} */
     this.workspace.maxUsed = null;
+    /** @type {?Array<number>} */
+    this.workspace.dataUsedListForSigmaClipping = null;
     /** @type {?number} */
     this.workspace.minFinal = null;
     /** @type {?number} */
@@ -266,7 +283,18 @@ JSPlot_Axis.prototype.allocate_axis_ticks = function () {
  * @param x {number} - The value that the axis should include
  */
 JSPlot_Axis.prototype.includePoint = function (x) {
+    // Discard non-finite data points
     if (!isFinite(x)) return;
+
+    // If we are sigma-clipping the data range, then we need to store a complete list of data values
+    if (this.dataRangeSigmaClip) {
+        if (this.workspace.dataUsedListForSigmaClipping === null) {
+            this.workspace.dataUsedListForSigmaClipping = [];
+        }
+        this.workspace.dataUsedListForSigmaClipping.push(x);
+    }
+
+    // Include data point in range minUsed -> maxUsed
     if ((this.workspace.minUsed === null) || (this.workspace.minUsed > x) &&
         ((!this.workspace.logFinal) || (x > 0.0))) {
         this.workspace.minUsed = x;
@@ -384,6 +412,40 @@ JSPlot_Axis.prototype.inRange = function (x_in) {
  */
 JSPlot_Axis.prototype.linkedAxisBackPropagate = function (page) {
     var self = this;
+
+    // If sigma-clipping behaviour is requested, then apply that now
+    if (self.dataRangeSigmaClip && self.workspace.dataUsedListForSigmaClipping) {
+        // Calculate mean and standard deviation of the input data
+        var sum_x = 0, sum_x2 = 0;
+        var n = self.workspace.dataUsedListForSigmaClipping.length;
+        for (var i = 0; i < n; i++) {
+            var x = self.workspace.dataUsedListForSigmaClipping[i];
+            sum_x += x;
+            sum_x2 += x * x;
+        }
+        var mean = sum_x / n;
+        var std_dev = Math.sqrt(sum_x2 / n - mean * mean);
+
+        // Work out range allowed by sigma-clipping
+        var clip_min = mean - std_dev * self.dataRangeSigmaClip;
+        var clip_max = mean + std_dev * self.dataRangeSigmaClip;
+
+        // Reset the axis usage data, to be replaced by sigma-clipped values
+        self.workspace.minUsed = self.workspace.maxUsed = null;
+
+        // Now work out range of data values within the sigma-clipped range
+        for (i = 0; i < n; i++) {
+            x = self.workspace.dataUsedListForSigmaClipping[i];
+            if ((x >= clip_min) && (x <= clip_max)) {
+                if ((self.workspace.minUsed === null) || (x < self.workspace.minUsed)) {
+                    self.workspace.minUsed = x;
+                }
+                if ((self.workspace.maxUsed === null) || (x > self.workspace.maxUsed)) {
+                    self.workspace.maxUsed = x;
+                }
+            }
+        }
+    }
 
     // Propagate minUsed and maxUsed variables along links between axes
     var iterDepth;

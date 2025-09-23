@@ -54,13 +54,19 @@ JSPlot_TickingTimestamp.prototype.process = function () {
         if (hard_min_set) {
             axis_min_data = this.axis.workspace.minHard;
         } else if (this.axis.workspace.minUsed !== null) {
-            axis_min_data = this.axis.workspace.minUsed;
+            axis_min_data = (this.axis.workspace.minUsed -
+                this.axis.dataMarginAbsolute -
+                this.axis.dataMarginFraction * (this.axis.workspace.maxUsed - this.axis.workspace.minUsed)
+            );
         }
 
         if (hard_max_set) {
             axis_max_data = this.axis.workspace.maxHard;
         } else if (this.axis.workspace.maxUsed !== null) {
-            axis_max_data = this.axis.workspace.maxUsed;
+            axis_max_data = (this.axis.workspace.maxUsed +
+                this.axis.dataMarginAbsolute +
+                this.axis.dataMarginFraction * (this.axis.workspace.maxUsed - this.axis.workspace.minUsed)
+            );
         } else if (axis_min_data !== null) {
             axis_max_data = axis_min_data + 60;
         } else {
