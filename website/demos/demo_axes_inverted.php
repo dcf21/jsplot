@@ -3,7 +3,7 @@
 // demo_axes_inverted.php
 
 // -------------------------------------------------
-// Copyright 2020-2025 Dominic Ford.
+// Copyright 2020-2026 Dominic Ford.
 
 // This file is part of JSPlot.
 
