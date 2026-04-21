@@ -68,22 +68,22 @@ $pageTemplate->header($pageInfo);
 
         <p>
 
-            I work at the <a href="https://www.ast.cam.ac.uk">Institute of Astronomy</a>,
-            Cambridge UK, as a software engineer on the European Space Agency's
-            <a href="https://sci.esa.int/web/plato/">PLATO</a> mission. We are responsible for developing the
-            PLATO exoplanet search pipeline, which will become operational when the spacecraft launches
-            in 2026.
+            I am a Senior Research Associate at the <a href="https://www.ast.cam.ac.uk">Institute of Astronomy</a>,
+            Cambridge UK, working as a software engineer on the European Space Agency's
+            <a href="https://sci.esa.int/web/plato/">PLATO</a> mission. I am responsible for developing
+            PLATO's exoplanet search pipeline (EAS), which will become operational when the spacecraft launches
+            in 2026-7.
 
         </p>
         <p>
 
             I previously led the development of the data-analysis pipeline for
-            <a href="https://www.4most.eu">4MOST</a>'s spectroscopic surveys of the Milky Way,
-            working in Sofia Feltzing's group at <a href="https://www.astro.lu.se/">Lund Observatory</a>,
+            <a href="https://www.4most.eu">4MOST</a>'s spectroscopic surveys of the Milky Way in Sofia Feltzing's
+            group at <a href="https://www.astro.lu.se/">Lund Observatory</a>,
             Sweden (2017&ndash;2019). 4MOST will observe the spectra of tens of thousands of astronomical targets every
             night, generating a volume of data that poses unique challenges. Machine-learning techniques are likely
-            to offer the only affordable way to analyse such a large dataset, but the interpretation of their output
-            requires care.
+            to offer the only affordable way to analyse such a large dataset, but the results require careful
+            interpretation.
 
         </p>
         <p>
@@ -104,29 +104,57 @@ $pageTemplate->header($pageInfo);
         <div class="book_index">
             <div class="book_item">
                 <a target="_blank"
+                   href="https://harpercollins.co.uk/products/night-sky-almanac-2027-a-stargazers-guide-radmila-topalovicdominic-ford?variant=55884181635451">
+                    <img src="https://dcford.org.uk/images/book_2027_almanac.jpg" alt="Night Sky Almanac, 2027"/>
+                </a>
+                <p>Night Sky Almanac, 2027</p>
+            </div>
+            <div class="book_item">
+                <a target="_blank"
+                   href="https://harpercollins.co.uk/products/2027-guide-to-the-night-sky-a-month-by-month-guide-to-exploring-the-skies-above-britain-and-ireland-radmila-topalovicdominic-ford?variant=55812537221499">
+                    <img src="https://dcford.org.uk/images/book_2027_uk.jpg" alt="Night Sky Guide (UK), 2027"/>
+                </a>
+                <p>Night Sky Guide (UK), 2027</p>
+            </div>
+            <div class="book_item">
+                <a target="_blank"
+                   href="https://harpercollins.co.uk/products/2027-guide-to-the-night-sky-a-month-by-month-guide-to-exploring-the-skies-above-north-america-radmila-topalovicdominic-ford?variant=55812537254267">
+                    <img src="https://dcford.org.uk/images/book_2027_us.jpg" alt="Night Sky Guide (US), 2027"/>
+                </a>
+                <p>Night Sky Guide (US), 2027</p>
+            </div>
+            <div class="book_item">
+                <a target="_blank"
+                   href="https://harpercollins.co.uk/products/2027-guide-to-the-night-sky-southern-hemisphere-a-month-by-month-guide-to-exploring-the-skies-above-australia-new-zealand-and-south-africa-radmila-topalovicdominic-ford?variant=55812537188731">
+                    <img src="https://dcford.org.uk/images/book_2027_sh.jpg" alt="Night Sky Guide (South), 2027"/>
+                </a>
+                <p>Night Sky Guide (South), 2027</p>
+            </div>
+            <div class="book_item">
+                <a target="_blank"
                    href="https://harpercollins.co.uk/products/night-sky-almanac-2026-a-stargazers-guide-radmila-topalovicdominic-ford?variant=53510396412283">
-                    <img src="https://dcford.org.uk/images/book_2025_almanac.jpg" alt="Night Sky Almanac, 2026"/>
+                    <img src="https://dcford.org.uk/images/book_2026_almanac.jpg" alt="Night Sky Almanac, 2026"/>
                 </a>
                 <p>Night Sky Almanac, 2026</p>
             </div>
             <div class="book_item">
                 <a target="_blank"
-                   href="https://harpercollins.co.uk/products/2026-guide-to-the-night-sky-a-month-by-month-guide-to-exploring-the-skies-above-britain-and-ireland-radmila-topalovicdr-dominic-ford?variant=53510393364859">
-                    <img src="https://dcford.org.uk/images/book_2025_uk.jpg" alt="Night Sky Guide (UK), 2026"/>
+                   href="https://harpercollins.co.uk/products/2026-guide-to-the-night-sky-a-month-by-month-guide-to-exploring-the-skies-above-britain-and-ireland-radmila-topalovicdominic-ford?variant=53482709025147">
+                    <img src="https://dcford.org.uk/images/book_2026_uk.jpg" alt="Night Sky Guide (UK), 2026"/>
                 </a>
                 <p>Night Sky Guide (UK), 2026</p>
             </div>
             <div class="book_item">
                 <a target="_blank"
-                   href="https://harpercollins.co.uk/products/2026-guide-to-the-night-sky-a-month-by-month-guide-to-exploring-the-skies-above-north-america-radmila-topalovicdr-dominic-ford?variant=53510395462011">
-                    <img src="https://dcford.org.uk/images/book_2025_us.jpg" alt="Night Sky Guide (US), 2026"/>
+                   href="https://harpercollins.co.uk/products/2026-guide-to-the-night-sky-a-month-by-month-guide-to-exploring-the-skies-above-north-america-radmila-topalovicdominic-ford?variant=53482709057915">
+                    <img src="https://dcford.org.uk/images/book_2026_us.jpg" alt="Night Sky Guide (US), 2026"/>
                 </a>
                 <p>Night Sky Guide (US), 2026</p>
             </div>
             <div class="book_item">
                 <a target="_blank"
                    href="https://harpercollins.co.uk/products/2026-guide-to-the-night-sky-southern-hemisphere-a-month-by-month-guide-to-exploring-the-skies-above-australia-new-zealand-and-south-africa-radmila-topalovicdominic-ford-1?variant=53510393004411">
-                    <img src="https://dcford.org.uk/images/book_2025_sh.jpg" alt="Night Sky Guide (South), 2026"/>
+                    <img src="https://dcford.org.uk/images/book_2026_sh.jpg" alt="Night Sky Guide (South), 2026"/>
                 </a>
                 <p>Night Sky Guide (South), 2026</p>
             </div>
