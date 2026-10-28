@@ -44,9 +44,9 @@ $pageTemplate->header($pageInfo);
         This example demonstrates how to overlay labels on top of graphs.
     </p>
     <p>
-        The <span class="code">annotations</span> setting on a <span class="code">JSPlot_Graph</span> instance should be
-        supplied an array of instances of the <span class="code">JSPlot_Label_Text</span> and
-        <span class="code">JSPlot_Label_Arrow</span> classes. These overlay text and arrows over the graph. The
+        The <span class="code">annotations</span> setting on a <a href="<?php echo $const->server; ?>doc/documentation11.php#JSPlot_Graph"><span class="code">JSPlot_Graph</span></a> instance should be
+        supplied an array of instances of the <a href="<?php echo $const->server; ?>doc/documentation11.php#JSPlot_Label_Text"><span class="code">JSPlot_Label_Text</span></a> and
+        <a href="<?php echo $const->server; ?>doc/documentation11.php#JSPlot_Label_Arrow"><span class="code">JSPlot_Label_Arrow</span></a> classes. These overlay text and arrows over the graph. The
         coordinates for each item can be specified relative to the graph axes.
     </p>
 

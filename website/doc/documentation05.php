@@ -41,6 +41,10 @@ $pageTemplate->header($pageInfo);
 
 $this_url = "doc/documentation05.php";
 $sections = [
+    ["vector_shapes", "Shapes and text"],
+    ["vector_colors", "Colors, outlines and stacking order"],
+    ["vector_arrows_and_text", "Arrows and text"],
+    ["vector_with_graphs", "Combining shapes with graphs"],
 ];
 contents_panel($this_url, $sections);
 

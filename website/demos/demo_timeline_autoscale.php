@@ -46,7 +46,7 @@ $pageTemplate->header($pageInfo);
     <p>
         The horizontal axis of this plot is set to display as a timeline by setting the
         <span class="code">dataType</span> setting
-        on the <span class="code">axis_x1</span> axis of the <span class="code">JSPlot_Graph</span> instance
+        on the <span class="code">axis_x1</span> axis of the <a href="<?php echo $const->server; ?>doc/documentation11.php#JSPlot_Graph"><span class="code">JSPlot_Graph</span></a> instance
         to <span class="code">timestamp</span>. In this mode, the numerical values along the axis are interpreted
         as Unix timestamps, and displayed as times and/or dates, depending on the range of the axis.
     </p>

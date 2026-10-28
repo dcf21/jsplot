@@ -41,6 +41,12 @@ $pageTemplate->header($pageInfo);
 
 $this_url = "doc/documentation03.php";
 $sections = [
+    ["choosing_a_style", "Choosing a plot style"],
+    ["colors_lines_and_points", "Colors, lines and points"],
+    ["error_bars", "Error bars"],
+    ["bar_charts", "Bar charts"],
+    ["arrows", "Arrows"],
+    ["three_dimensional_plots", "Three-dimensional plots"],
 ];
 contents_panel($this_url, $sections);
 

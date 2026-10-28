@@ -46,13 +46,13 @@ $pageTemplate->header($pageInfo);
     </p>
     <p>
         The user is able to click and drag the graphs left and right to change the horizontal axes range, because
-        the <span class="code">interactiveMode</span> option on the <span class="code">JSPlot_Graph</span> instances
+        the <span class="code">interactiveMode</span> option on the <a href="<?php echo $const->server; ?>doc/documentation11.php#JSPlot_Graph"><span class="code">JSPlot_Graph</span></a> instances
         is set to <span class="code">pan</span>. However, all three graphs will always move in lock step because they
         are linked together.
     </p>
     <p>
         The horizontal axis of any graph is configured using the <span class="code">x1_axis</span> setting on the
-        <span class="code">JSPlot_Graph</span> instance. Similar options configure the
+        <a href="<?php echo $const->server; ?>doc/documentation11.php#JSPlot_Graph"><span class="code">JSPlot_Graph</span></a> instance. Similar options configure the
         <span class="code">x1</span> (bottom),
         <span class="code">x2</span> (top), <span class="code">y1</span> (left) and
         <span class="code">y2</span> (right) axes. On three-dimensional graphs,
@@ -62,7 +62,7 @@ $pageTemplate->header($pageInfo);
         Within the settings for each axis, the <span class="code">linkTo</span> option is used to lock that axis to
         another axis on another graph. This setting should be set to an array with two items, of the form
         <span class="code">[graph_name, axis_name]</span>. Here, the graph name is the name of the
-        <span class="code">JSPlot_Graph</span> instance among the items on the plotting canvas. The axis name is the
+        <a href="<?php echo $const->server; ?>doc/documentation11.php#JSPlot_Graph"><span class="code">JSPlot_Graph</span></a> instance among the items on the plotting canvas. The axis name is the
         name of the axis to link to, within that graph.
     </p>
     <div id="demo_graph">

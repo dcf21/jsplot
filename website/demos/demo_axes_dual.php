@@ -46,7 +46,7 @@ $pageTemplate->header($pageInfo);
     <p>
         The red curve is plotted against the vertical axis on the left side of the graph, while the blue curve is
         plotted against the vertical axis on the right. This is controlled using the <span class="code">axis2</span>
-        setting on each <span class="code">JSPlot_DataSet</span> instance. A value of <span class="code">y1</span> uses
+        setting on each <a href="<?php echo $const->server; ?>doc/documentation11.php#JSPlot_DataSet"><span class="code">JSPlot_DataSet</span></a> instance. A value of <span class="code">y1</span> uses
         the left y axis, while <span class="code">y2</span> uses the right y axis.
     </p>
     <div id="demo_graph">

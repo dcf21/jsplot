@@ -45,7 +45,7 @@ $pageTemplate->header($pageInfo);
     </p>
     <p>
         The roles of the horizontal and vertical axes are inverted by using the <span class="code">axis1</span> and
-        <span class="code">axis2</span> settings on the <span class="code">JSPlot_DataSet</span> instance describing the
+        <span class="code">axis2</span> settings on the <a href="<?php echo $const->server; ?>doc/documentation11.php#JSPlot_DataSet"><span class="code">JSPlot_DataSet</span></a> instance describing the
         bar chart.
     </p>
     <p>

@@ -41,6 +41,12 @@ $pageTemplate->header($pageInfo);
 
 $this_url = "doc/documentation02.php";
 $sections = [
+    ["data_sets", "Data sets"],
+    ["titles_and_axes", "Titles, labels and axis ranges"],
+    ["second_axis", "Plotting against a second axis"],
+    ["dates_and_times", "Dates and times"],
+    ["interactive_graphs", "Interactive graphs"],
+    ["annotations", "Annotations"],
 ];
 contents_panel($this_url, $sections);
 

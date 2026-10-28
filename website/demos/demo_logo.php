@@ -47,7 +47,7 @@ $pageTemplate->header($pageInfo);
     The logo is essentially a wavey-line graph, but the axes have been removed by setting the
     <span class="code">visible</span> setting to <span class="code">false</span> for both the
     <span class="code">x1</span> and <span class="code">x2</span> axes within
-    <span class="code">JSPlot_Graph</span> instance.
+    <a href="<?php echo $const->server; ?>doc/documentation11.php#JSPlot_Graph"><span class="code">JSPlot_Graph</span></a> instance.
 </p>
     <div id="demo_graph">
         <!-- HTML code -->

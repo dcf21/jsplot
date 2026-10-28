@@ -41,6 +41,11 @@ $pageTemplate->header($pageInfo);
 
 $this_url = "doc/documentation.php";
 $sections = [
+    ["including_jsplot", "Including JSPlot in a web page"],
+    ["first_plot", "A first plot"],
+    ["canvas_items", "Items on the canvas"],
+    ["canvas_layout", "Size and layout"],
+    ["canvas_export", "Exporting plots"],
 ];
 contents_panel($this_url, $sections);
 

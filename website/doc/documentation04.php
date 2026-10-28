@@ -41,6 +41,11 @@ $pageTemplate->header($pageInfo);
 
 $this_url = "doc/documentation04.php";
 $sections = [
+    ["function_evaluator", "Evaluating a function"],
+    ["function_auto_update", "Re-evaluating functions as the graph moves"],
+    ["function_columns", "Functions which make several columns of data"],
+    ["function_log_axes", "Functions on logarithmic axes"],
+    ["function_surfaces", "Surfaces"],
 ];
 contents_panel($this_url, $sections);
 

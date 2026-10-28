@@ -46,7 +46,7 @@ $pageTemplate->header($pageInfo);
     </p>
     <p>
         The 3D plotting mode is enabled by setting the <span class="code">threeDimensional</span> setting on the
-        <span class="code">JSPlot_Graph</span> instance to <span class="code">true</span>.
+        <a href="<?php echo $const->server; ?>doc/documentation11.php#JSPlot_Graph"><span class="code">JSPlot_Graph</span></a> instance to <span class="code">true</span>.
     </p>
     <p>
         The user is able to rotate the graph with the pointer when the <span class="code">interactiveMode</span> setting

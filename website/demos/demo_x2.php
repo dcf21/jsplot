@@ -42,14 +42,14 @@ $pageTemplate->header($pageInfo);
 
     <p>
         This is a simple example of how to plot a graph of the function <i>y=x<sup>2</sup></i>, using the
-        <span class="code">JSPlot_FunctionEvaluator</span> class to automatically evaluate a mathematical function
+        <a href="<?php echo $const->server; ?>doc/documentation14.php#JSPlot_FunctionEvaluator"><span class="code">JSPlot_FunctionEvaluator</span></a> class to automatically evaluate a mathematical function
         along the horizontal axis of the plot.
     </p>
     <p>
         You can click and drag the graph left and right, and the function evaluator will automatically recompute the
         sine function along the new horizontal range of the graph. This is possible because the
         <span class="code">interactiveMode</span>
-        option on the <span class="code">JSPlot_Graph</span> instance is set to <span class="code">pan</span>.
+        option on the <a href="<?php echo $const->server; ?>doc/documentation11.php#JSPlot_Graph"><span class="code">JSPlot_Graph</span></a> instance is set to <span class="code">pan</span>.
     </p>
     <p>
         The vertical axis of the plot automatically rescales the accommodate all the data.
