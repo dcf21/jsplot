@@ -129,7 +129,8 @@ JSPlot_Canvas.prototype.configure = function (settings) {
 
 /**
  * _render - Render this page to an output context
- * @param renderer - The output context we should render to
+ * @param renderer {function(number, number): (GraphicsCanvas|GraphicsSVG)} - A function which takes a width and
+ * height in pixels, and returns the graphics context we should render to
  * @private
  */
 JSPlot_Canvas.prototype._render = function (renderer) {
@@ -184,12 +185,18 @@ JSPlot_Canvas.prototype._render = function (renderer) {
 
 /**
  * renderToPNG - Render this page to a PNG file
- * @param page_width - The width of the canvas we should render onto (used for scaling elements with sizes as %)
+ * @param [page_width] {number} - The width of the canvas we should render onto (used for scaling elements with sizes as %)
  * @returns {void|string}
  */
 JSPlot_Canvas.prototype.renderToPNG = function (page_width) {
     if (page_width !== undefined) this.page_width = page_width;
     var tmp = document.createElement('canvas');
+    /**
+     * renderer - Create the graphics context that this page is rendered onto
+     * @param width {number} - The width of the graphics context, in pixels
+     * @param height {number} - The height of the graphics context, in pixels
+     * @returns {GraphicsCanvas}
+     */
     var renderer = function (width, height) {
         return new GraphicsCanvas(tmp, width, height);
     };
@@ -229,11 +236,17 @@ JSPlot_Canvas.prototype.renderToCSV = function () {
 
 /**
  * renderToSVG - Render this page to SVG, which is returned as a string
- * @param page_width - The width of the canvas we should render onto (used for scaling elements with sizes as %)
+ * @param [page_width] {number} - The width of the canvas we should render onto (used for scaling elements with sizes as %)
  * @returns {void|string}
  */
 JSPlot_Canvas.prototype.renderToSVG = function (page_width) {
     if (page_width !== undefined) this.page_width = page_width;
+    /**
+     * renderer - Create the graphics context that this page is rendered onto
+     * @param width {number} - The width of the graphics context, in pixels
+     * @param height {number} - The height of the graphics context, in pixels
+     * @returns {GraphicsSVG}
+     */
     var renderer = function (width, height) {
         return new GraphicsSVG(width, height);
     };
@@ -242,13 +255,17 @@ JSPlot_Canvas.prototype.renderToSVG = function (page_width) {
 };
 
 /**
- * renderToCanvas - Render this page onto an HTML5 canvas element
- * @param target_element - The HTML5 canvas element to draw onto
+ * renderToCanvas - Render this page into an HTML element, replacing its contents with an HTML5 canvas element and
+ * any export buttons which are enabled
+ * @param target_element {HTMLElement|jQuery} - The container element (e.g. a <div>) to render into
  */
 JSPlot_Canvas.prototype.renderToCanvas = function (target_element) {
     /** @type {JSPlot_Canvas} */
     var self = this;
 
+    /**
+     * render_canvas - Create the HTML elements for this page (on first use), and then render the page onto them
+     */
     var render_canvas = function () {
         target_element = $(target_element);
         self.page_width = target_element.width();
@@ -368,6 +385,12 @@ JSPlot_Canvas.prototype.renderToCanvas = function (target_element) {
         // Render plot onto the canvas we have just created
         var target_canvas = $("canvas", target_element)[0];
 
+        /**
+         * renderer - Create the graphics context that this page is rendered onto
+         * @param width {number} - The width of the graphics context, in pixels
+         * @param height {number} - The height of the graphics context, in pixels
+         * @returns {GraphicsCanvas}
+         */
         var renderer = function (width, height) {
             return new GraphicsCanvas(target_canvas, width, height);
         };
@@ -397,16 +420,31 @@ JSPlot_Canvas.prototype.removeItem = function (name) {
 
 // Interactivity
 
+/**
+ * hypot - Calculate the length of the hypotenuse of a right-angled triangle
+ * @param x {number} - The length of the first side
+ * @param y {number} - The length of the second side
+ * @returns {number}
+ */
 JSPlot_Canvas.prototype.hypot = function (x, y) {
     return Math.sqrt(x * x + y * y);
 };
 
-
+/**
+ * mouseDown - Handle the user pressing the mouse button, or touching the screen, over the canvas
+ * @param e {MouseEvent|Touch} - The event describing the position of the pointer
+ */
 JSPlot_Canvas.prototype.mouseDown = function (e) {
     this.pos_start = getCursorPos(e, this.interactive_canvas_element);
     this.mousedown = true;
 };
 
+/**
+ * mouseDrag - Handle the pointer moving over the canvas. If the mouse button is held down, scroll the items on the
+ * canvas by the distance moved.
+ * @param e {MouseEvent|Touch|number} - The event describing the position of the pointer, or 0 to reuse the last known
+ * pointer position
+ */
 JSPlot_Canvas.prototype.mouseDrag = function (e) {
     var p;
     if (e === 0) {
@@ -427,11 +465,22 @@ JSPlot_Canvas.prototype.mouseDrag = function (e) {
     this.pos_start = p;
 };
 
+/**
+ * mouseUp - Handle the user releasing the mouse button, lifting their finger, or the pointer leaving the canvas
+ * @param e {MouseEvent|Touch|number} - The event describing the position of the pointer, or 0 to reuse the last known
+ * pointer position
+ */
 JSPlot_Canvas.prototype.mouseUp = function (e) {
     this.mouseDrag(e);
     this.mousedown = false;
 };
 
+/**
+ * displayWheel - Handle a mouse scroll-wheel or pinch event, by zooming the items on the canvas
+ * @param evt {WheelEvent|Touch} - The event which triggered the zoom
+ * @param [explicit_delta] {number} - The amount to zoom by, used for pinch gestures. If omitted, it is read from the
+ * scroll-wheel event. Negative values zoom in, and positive values zoom out.
+ */
 JSPlot_Canvas.prototype.displayWheel = function (evt, explicit_delta) {
 
     // Throttle events so that zooming isn't uncontrollably fast

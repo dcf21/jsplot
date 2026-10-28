@@ -37,6 +37,10 @@ function JSPlot_TickingTimestamp(axis) {
             172800, 259200, 345600, 604800];
 }
 
+/**
+ * process - Finalise the range of the axis (unless it is already finalised, e.g. by a linked axis), and then place
+ * the major and minor ticks along it, storing the results in the axis's workspace
+ */
 JSPlot_TickingTimestamp.prototype.process = function () {
     /** @type {JSPlot_TickingTimestamp} */
     var self = this;
@@ -279,6 +283,11 @@ JSPlot_TickingTimestamp.prototype.automatic_ticking = function (tick_level) {
                 ]);
             }
 
+            /**
+             * candidate_ticking_scheme[1] - Describe the span of dates shown on the axis, for appending to the axis
+             * label. This is needed because the tick labels in this scheme may omit the year.
+             * @returns {?string}
+             */
             candidate_ticking_scheme[1] = function () {
                 var year_min = self.date_display(axis_min, true, false, false, false, false);
                 var year_max = self.date_display(axis_max, true, false, false, false, false);
@@ -305,6 +314,11 @@ JSPlot_TickingTimestamp.prototype.automatic_ticking = function (tick_level) {
                 ]);
             }
 
+            /**
+             * candidate_ticking_scheme[1] - Describe the span of dates shown on the axis, for appending to the axis
+             * label. This is needed because the tick labels in this scheme may omit the year or the date.
+             * @returns {?string}
+             */
             candidate_ticking_scheme[1] = function () {
                 var year_min = self.date_display(axis_min, true, false, false, false, false);
                 var year_max = self.date_display(axis_max, true, false, false, false, false);
@@ -450,13 +464,13 @@ JSPlot_TickingTimestamp.prototype.timestamp_to_calendar = function (timestamp) {
 };
 
 /**
- * calendar_to_timestamp - convert a calendar date into a unix timestamp
- * @param year {number}
- * @param month {number}
- * @param day {number}
- * @param hour {number}
- * @param min {number}
- * @param sec {number}
+ * calendar_to_timestamp - convert a calendar date (UTC) into a unix timestamp
+ * @param year {number} - The year
+ * @param month {number} - The month of the year, 1-12
+ * @param day {number} - The day of the month
+ * @param hour {number} - The hour of the day, 0-23
+ * @param min {number} - The minute of the hour, 0-59
+ * @param sec {number} - The second of the minute, 0-59
  * @returns {number|*}
  */
 JSPlot_TickingTimestamp.prototype.calendar_to_timestamp = function (year, month, day, hour, min, sec) {

@@ -43,7 +43,7 @@ function JSPlot_Plot_Legend(page, graph) {
 }
 
 /**
- * arrange_to_height - Arrange legend entries into columns, in order to fit them within a target maximum height
+ * arrangeToHeight - Arrange legend entries into columns, in order to fit them within a target maximum height
  * @param max_height {number} - The maximum allowed height for the legend
  */
 JSPlot_Plot_Legend.prototype.arrangeToHeight = function (max_height) {
@@ -60,7 +60,9 @@ JSPlot_Plot_Legend.prototype.arrangeToHeight = function (max_height) {
     /** @type {number} */
     var columns_height = 0; // Maximum height of a single column
 
-    // Function to initialise a new column
+    /**
+     * create_new_column - Start a new column of legend entries, to the right of the previous one
+     */
     var create_new_column = function () {
         columns.push({
             'x_offset': next_x_pos,

@@ -294,9 +294,9 @@ JSPlot_Graph.prototype.cleanWorkspace = function () {
 
 /**
  * insertDefaultStyles - Take the styling associated with a particular data set, and where parameters are unset,
- * replace them with defaults. For example, set lines to have incremental line styles, colored items to have incremental
- * colors, points to have incremental point styles.
- * @param style - The styling associated with the data set we are operating on
+ * replace them with defaults. Colored items have incremental colors, points have incremental point styles, and lines
+ * are drawn solid.
+ * @param style {JSPlot_PlotStyle} - The styling associated with the data set we are operating on
  */
 JSPlot_Graph.prototype.insertDefaultStyles = function (style) {
     if (style.color === null) {
@@ -837,6 +837,16 @@ JSPlot_Graph.prototype.axes_paint = function (front_axes, bounding_box) {
         }
     })
 
+    /**
+     * render_one_side - Render an axis along one or more edges of the graph
+     * @param side_key_strings {Array<string>} - Keys into <vertices> of the edges along which to draw the axis
+     * @param vertices {Object.<string, Array<Object>>} - The two end points of each edge of the graph that runs
+     * parallel to this axis, keyed by edge
+     * @param index_xyz {number} - The direction of the axis: 0 for x, 1 for y, 2 for z
+     * @param axis {JSPlot_Axis} - The axis to render
+     * @param axis_name {string} - The name of the position the axis is drawn in, e.g. 'x2' (currently unused)
+     * @param label {boolean} - Whether to write tick labels and the axis label along the first edge
+     */
     function render_one_side(side_key_strings, vertices, index_xyz, axis, axis_name, label) {
         $.each(side_key_strings, function (index_side, side_key_string) {
             /** @type Object.<string, number> */

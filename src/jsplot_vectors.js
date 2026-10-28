@@ -236,7 +236,6 @@ JSPlot_Line.prototype.point = function (i) {
  * @param other {JSPlot_Line} - Other line to find point of closest intersection with
  * @returns {{other_point, distance: number, angular_distance: number, self_point: JSPlot_Point}}
  */
-// Find the point of closest approach between two lines.
 JSPlot_Line.prototype.find_closest_approach = function (other) {
 
     // For details of algorithm, see https://books.google.co.uk/books?id=NKONAgAAQBAJ&pg=PA20#v=onepage&q&f=false

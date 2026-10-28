@@ -22,6 +22,7 @@
 /**
  * JSPlot_PlotStyle - A container for holding the styling information associated with a particular data set that is
  * to be plotted on a graph
+ * @param settings {Object} - An object containing settings
  * @constructor
  */
 function JSPlot_PlotStyle(settings) {

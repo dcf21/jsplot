@@ -60,6 +60,11 @@ JSPlot_Color.prototype.multiply = function (multiplier) {
  * @returns {string}
  */
 JSPlot_Color.prototype.toHTML = function () {
+    /**
+     * component - Convert a color component into an integer in the range 0-255
+     * @param x {number} - The color component, in the range 0-1
+     * @returns {number}
+     */
     var component = function (x) {
         var int_val = Math.floor(255 * x);
         if (int_val < 0) int_val = 0;

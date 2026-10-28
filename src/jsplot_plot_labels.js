@@ -170,7 +170,7 @@ JSPlot_Label_Text.prototype.fetch_z_index = function (graph) {
 
 
 /**
- * JSPlot_Arrow - A class representing an arrow label, to be rendered onto a <JSPlot_Graph>
+ * JSPlot_Label_Arrow - A class representing an arrow label, to be rendered onto a <JSPlot_Graph>
  * @param settings {Object} - An object containing settings
  * @constructor
  */

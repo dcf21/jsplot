@@ -243,6 +243,14 @@ GraphicsSVG.prototype._arc = function (x, y, r, start, end, counterclockwise) {
             "path": [x.toFixed(2), y.toFixed(2), r.toFixed(2)]
         });
     } else {
+        /**
+         * polarToCartesian - Find the position of a point on the circumference of a circle
+         * @param centerX {number} - The x coordinate of the centre of the circle
+         * @param centerY {number} - The y coordinate of the centre of the circle
+         * @param radius {number} - The radius of the circle
+         * @param angleInRadians {number} - The angle of the point around the circle, clockwise from the x axis
+         * @returns {{x: number, y: number}}
+         */
         var polarToCartesian = function (centerX, centerY, radius, angleInRadians) {
             return {
                 x: centerX + (radius * Math.cos(angleInRadians)),
@@ -565,6 +573,10 @@ GraphicsSVG.prototype._drawImage = function (img, sx, sy, swidth, sheight, x, y,
 GraphicsSVG.prototype._render = function () {
     var text = "";
 
+    /**
+     * iterate - Append the SVG markup for an element, and recursively all of its children, to the output document
+     * @param element {Object} - The element to write, with "open" and "close" tags and a list of "children"
+     */
     var iterate = function (element) {
         text += element["open"] + "\n";
         $.each(element["children"], function (index, child) {

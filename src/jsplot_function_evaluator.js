@@ -76,7 +76,7 @@ JSPlot_FunctionEvaluator.prototype.evaluate_linear_raster = function (x_min, x_m
 };
 
 /**
- * evaluate_linear_raster - Evaluate the functions on a logarithmically-spaced raster of <point_count> points.
+ * evaluate_log_raster - Evaluate the functions on a logarithmically-spaced raster of <point_count> points.
  * @param x_min {number} - The lower limit of the values of x to evaluate
  * @param x_max {number} - The upper limit of the values of x to evaluate
  * @param point_count {number} - The number of rows that the output data set should contain

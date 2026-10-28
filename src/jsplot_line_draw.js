@@ -202,7 +202,14 @@ JSPlot_LineDraw.prototype.point = function (x, y, z,
         position.xpos, position.ypos, position.depth,
         position.xap, position.yap, position.zap);
 
-    // Add point to list of points along line
+    /**
+     * add_point - Add a point to the list of points along the line, applying the point's offsets in the directions of
+     * the axes
+     * @param pt {Object} - The point being added, including its offsets along and perpendicular to each axis
+     * @param cx_clipped {number} - The x position of the point in canvas pixels, after clipping to the plot area
+     * @param cy_clipped {number} - The y position of the point in canvas pixels, after clipping to the plot area
+     * @param cz_clipped {number} - The depth of the point, after clipping to the plot area
+     */
     var add_point = function (pt, cx_clipped, cy_clipped, cz_clipped) {
         var cx = cx_clipped + (
                 pt.x_offset * Math.cos(position['theta_x']) +

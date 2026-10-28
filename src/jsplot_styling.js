@@ -22,7 +22,7 @@
 /**
  * JSPlot_Styling - code to produce a numbered list of point types, line types, colors, etc
  * @constructor
- * @param page - The JSPlot_Canvas object we are rendering onto
+ * @param page {JSPlot_Canvas} - The JSPlot_Canvas object we are rendering onto
  */
 function JSPlot_Styling(page) {
     this.page = page;
@@ -98,8 +98,8 @@ JSPlot_Styling.prototype.setLineType = function (color, lineType, lineWidth, off
 };
 
 /**
- * defaultColors - Default sequence of colors to use on plots.
- * @type {Array<JSPlot_Color>}
+ * getDefaultColors - Return the default sequence of colors to use on plots.
+ * @returns {Array<JSPlot_Color>}
  */
 JSPlot_Styling.prototype.getDefaultColors = function () {
     return [
@@ -113,8 +113,8 @@ JSPlot_Styling.prototype.getDefaultColors = function () {
 };
 
 /**
- * pointTypes - Functions to draw different shapes of points.
- * @type {Array<function>}
+ * getPointTypes - Return the functions which draw each of the different shapes of points.
+ * @returns {Array<function>}
  */
 JSPlot_Styling.prototype.getPointTypes = function () {
     /** @type {JSPlot_Styling} */

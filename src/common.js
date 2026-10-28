@@ -23,7 +23,7 @@
 
 /**
  * Pad an integer string with zeros to a minimum of two characters
- * @param i - The integer to represent as a string
+ * @param i {number} - The integer to represent as a string
  * @returns {string} - Output string representation of the integer
  */
 function padStr(i) {
@@ -32,8 +32,8 @@ function padStr(i) {
 
 /**
  * Offer a blob of text (e.g. an SVG file) as a download.
- * @param filename - The filename to suggest to the user for this download
- * @param data - The blob of text to offer for download
+ * @param filename {string} - The filename to suggest to the user for this download
+ * @param data {string} - The blob of text to offer for download
  */
 function saveBlob(filename, data) {
     var mime_type = "text/plain";
@@ -84,7 +84,7 @@ function detectIE() {
 
 /**
  * Convert a value to an integer
- * @param value - Value to convert to an integer
+ * @param value {*} - Value to convert to an integer
  * @returns {number} - Integer representation of input value
  */
 function toInt(value) {
@@ -93,8 +93,8 @@ function toInt(value) {
 
 /**
  * Fetch the position of the pointer relative to a parent element
- * @param e - Javascript event descriptor from which to extract pointer position
- * @param name - The jQuery element relative to which we measure pointer position
+ * @param e {MouseEvent|Touch} - Javascript event descriptor from which to extract pointer position
+ * @param name {jQuery} - The jQuery element relative to which we measure pointer position
  * @returns {number[]} - Array of two numbers representing the pixel position of the pointer
  */
 function getCursorPos(e, name) {
@@ -110,6 +110,11 @@ function getCursorPos(e, name) {
  * @return {JSPlot_Color}
  */
 function colorFromHtmlString(hex) {
+    /**
+     * _hex2dec - Convert a string of hexadecimal digits into a number
+     * @param v {string} - The hexadecimal digits to convert
+     * @returns {number}
+     */
     var _hex2dec = function (v) {
         return parseInt(v, 16)
     };
@@ -117,7 +122,7 @@ function colorFromHtmlString(hex) {
     if (hex.length === 4) {
         return new JSPlot_Color(
             _hex2dec((hex[1] + hex[1])) / 255,
-            _hex2dec((hex[2] + hex[1])) / 255,
+            _hex2dec((hex[2] + hex[2])) / 255,
             _hex2dec((hex[3] + hex[3])) / 255,
             1
         );

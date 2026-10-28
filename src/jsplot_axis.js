@@ -494,7 +494,8 @@ JSPlot_Axis.prototype.linkedAxisBackPropagate = function (page) {
  * the axis is linking, and if so fetch usage information from the bottom of the linkage hierarchy. Propagate this
  * information up through all intermediate levels of the hierarchy before calling eps_plot_DecideAxisRange().
  * @param page {JSPlot_Canvas} - The canvas we are plotting this axis on to
- * @param mode
+ * @param mode {number} - The stage of the process: 0 to copy the hard range limits (minHard, maxHard) from the axis at
+ * the bottom of the hierarchy; 1 to finalise that axis's range and copy its final range to all the linked axes
  */
 JSPlot_Axis.prototype.linkedAxisForwardPropagate = function (page, mode) {
     var self = this;
@@ -559,6 +560,13 @@ JSPlot_Axis.prototype.linkedAxisForwardPropagate = function (page, mode) {
     }
 };
 
+/**
+ * axis_tick_text_alignment - Work out how a text label should be aligned relative to its anchor point, given the
+ * direction from the label to the point it is attached to
+ * @param theta {number} - The angle around the text box at which it is anchored, in radians
+ * @returns {Array<number>} - The [horizontal, vertical] alignment to pass to the canvas's _text method. Horizontal
+ * alignment is -1 (left), 0 (centre) or 1 (right); vertical alignment is 1 (top), 0 (centre) or -1 (bottom).
+ */
 JSPlot_Axis.prototype.axis_tick_text_alignment = function (theta) {
     theta = theta % (2 * Math.PI);
     while (theta < 0) theta += 2 * Math.PI;

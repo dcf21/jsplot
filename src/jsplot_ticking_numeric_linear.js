@@ -30,6 +30,10 @@ function JSPlot_TickingNumericLinear(axis) {
     this.max_allowed_ticks = 256;
 }
 
+/**
+ * process - Finalise the range of the axis (unless it is already finalised, e.g. by a linked axis), and then place
+ * the major and minor ticks along it, storing the results in the axis's workspace
+ */
 JSPlot_TickingNumericLinear.prototype.process = function () {
     /** @type {JSPlot_TickingNumericLinear} */
     var self = this;
@@ -157,7 +161,11 @@ JSPlot_TickingNumericLinear.prototype.process = function () {
 };
 
 /**
- * Create a list of potential schemes for placing ticks along this axis
+ * ticking_schemes - Create a list of potential schemes for placing ticks along this axis
+ * @param order_of_magnitude {number} - The power of ten which is the starting point for dividing up the axis
+ * @param is_log {boolean} - True if the axis is logarithmic, in which case the ticks are placed at linear steps in
+ * the exponent
+ * @returns {Array<Object>} - List of candidate ticking schemes, each describing a particular spacing of ticks
  */
 JSPlot_TickingNumericLinear.prototype.ticking_schemes = function (order_of_magnitude, is_log) {
     // The maximum number of ticks allowed along any axis

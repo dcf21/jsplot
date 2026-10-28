@@ -116,7 +116,7 @@ JSPlot_Rectangle.prototype.calculateDataRanges = function () {
  * calculateBoundingBox - Step 2 of rendering process: return the bounding box of this rectangle
  * @returns {JSPlot_BoundingBox}
  */
-JSPlot_Rectangle.prototype.calculateBoundingBox = function (page) {
+JSPlot_Rectangle.prototype.calculateBoundingBox = function () {
     // Start constructing a bounding box
     var bounding_box = new JSPlot_BoundingBox();
 

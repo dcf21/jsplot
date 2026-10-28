@@ -29,6 +29,10 @@ function JSPlot_TickingNumericLogarithmic(axis) {
     this.axis = axis;
 }
 
+/**
+ * process - Finalise the range of the axis (unless it is already finalised, e.g. by a linked axis), and then place
+ * the major and minor ticks along it, storing the results in the axis's workspace
+ */
 JSPlot_TickingNumericLogarithmic.prototype.process = function () {
     /** @type {JSPlot_TickingNumericLogarithmic} */
     var self = this;
