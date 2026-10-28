@@ -51,7 +51,7 @@ contents_panel($this_url, $sections);
 
 echo "<hr />";
 
-echo "Introduction to the plotting canvas";
+echo "<h3 class='tutorial_title'>Introduction to the plotting canvas</h3>";
 
 tutorial_plotting_canvas($this_url);
 

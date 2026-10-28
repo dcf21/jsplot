@@ -50,7 +50,7 @@ contents_panel($this_url, $sections);
 
 echo "<hr />";
 
-echo "Introduction to the vector graphics classes";
+echo "<h3 class='tutorial_title'>Introduction to the vector graphics classes</h3>";
 
 tutorial_vector_graphics($this_url);
 

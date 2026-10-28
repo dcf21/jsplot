@@ -52,7 +52,7 @@ contents_panel($this_url, $sections);
 
 echo "<hr />";
 
-echo "Tour of the plot styles";
+echo "<h3 class='tutorial_title'>Tour of the plot styles</h3>";
 
 tutorial_plot_styles($this_url);
 

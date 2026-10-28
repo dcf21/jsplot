@@ -83,35 +83,6 @@ foreach ($postbreadcrumb as $c) {
         <?php
     }
 
-    public static function likebar()
-    {
-        ?>
-        <div style="margin-top:35px;"><h4 style="margin-bottom:4px;">Follow</h4></div>
-
-        <!-- Facebook -->
-        <div style="display: inline-block; margin: 16px 10px; vertical-align: top;">
-            <a href="https://facebook.com/intheskyorg">
-                <div class="its-img its-img-fb" style="vertical-align:middle; margin: 0 8px;"></div>
-            </a>
-        </div>
-
-        <!-- Pocket -->
-        <div style="display: inline-block; margin: 16px 10px; vertical-align: top;">
-            <a data-pocket-label="pocket" data-pocket-count="horizontal" class="pocket-btn" data-lang="en"></a>
-            <script type="text/javascript">!function (d, i) {
-                    if (!d.getElementById(i)) {
-                        var j = d.createElement("script");
-                        j.id = i;
-                        j.src = "https://widgets.getpocket.com/v1/j/btn.js?v=1";
-                        var w = d.getElementById(i);
-                        d.body.appendChild(j);
-                    }
-                }(document, "pocket-btn-js");</script>
-        </div>
-
-        <?php
-    }
-
     public static function header($pageInfo)
     {
         global $const, $user;
@@ -276,8 +247,6 @@ __HTML__;
     public function footer($pageInfo)
     {
         global $const;
-
-        $this->likebar();
 
         print "<div style='clear:both;'></div></div></div>"; // mainpane and col-xl-10
         ?>
