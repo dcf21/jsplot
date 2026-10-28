@@ -24,6 +24,7 @@
 $php_path = realpath(dirname(__FILE__)) . "/../php";
 require_once $php_path . "/imports.php";
 require_once $php_path . "/../doc/sections/contents.php";
+require_once $php_path . "/../doc/sections/tutorial_plot_styles.php";
 
 $pageInfo = [
     "pageTitle" => "JSPlot Documentation: Graph plotting styles",
@@ -46,5 +47,7 @@ contents_panel($this_url, $sections);
 echo "<hr />";
 
 echo "Tour of the plot styles";
+
+tutorial_plot_styles($this_url);
 
 $pageTemplate->footer($pageInfo);

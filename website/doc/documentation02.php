@@ -24,6 +24,7 @@
 $php_path = realpath(dirname(__FILE__)) . "/../php";
 require_once $php_path . "/imports.php";
 require_once $php_path . "/../doc/sections/contents.php";
+require_once $php_path . "/../doc/sections/tutorial_plotting_data.php";
 
 $pageInfo = [
     "pageTitle" => "JSPlot Documentation: Plotting data",
@@ -46,5 +47,7 @@ contents_panel($this_url, $sections);
 echo "<hr />";
 
 echo "Introduction to the graph class";
+
+tutorial_plotting_data($this_url);
 
 $pageTemplate->footer($pageInfo);
