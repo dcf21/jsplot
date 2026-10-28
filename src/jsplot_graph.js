@@ -244,8 +244,6 @@ JSPlot_Graph.prototype.cleanWorkspace = function () {
     /** @type {number} */
     this.workspace.defaultColorCounter = 0;
     /** @type {number} */
-    this.workspace.defaultLineTypeCounter = 0;
-    /** @type {number} */
     this.workspace.defaultPointTypeCounter = 0;
     /** @type {?JSPlot_Plotter} */
     this.workspace.plotter = null;
@@ -309,9 +307,9 @@ JSPlot_Graph.prototype.insertDefaultStyles = function (style) {
         }
     }
 
+    // Data sets are distinguished by color, so lines are solid unless a line type is requested
     if (style.lineType === null) {
-        style.lineType = this.workspace.defaultLineTypeCounter;
-        this.workspace.defaultLineTypeCounter++;
+        style.lineType = 1;
     }
 
     if (style.pointType === null) {
@@ -658,8 +656,8 @@ JSPlot_Graph.prototype.calculateBoundingBox = function () {
     if ((this.title !== null) && (this.title !== "") && this.textColor.isVisible()) {
         var titleFontSize = this.page.constants.LEGEND_fontSize * this.fontSize * 2;
         bounding_box.includePoint(
-            (this.graph_bounding_box.left + this.graph_bounding_box.right)/2,
-            this.graph_bounding_box.top - this.titleVerticalOffset - titleFontSize);
+            (this.graph_bounding_box.left + this.graph_bounding_box.right)/2 + this.titleOffset[0],
+            this.graph_bounding_box.top - this.titleVerticalOffset - titleFontSize + this.titleOffset[1]);
     }
 
     // Return bounding box
@@ -771,8 +769,8 @@ JSPlot_Graph.prototype.render = function () {
             self.page.constants.LEGEND_fontSize * self.fontSize * 2,
             self.page.constants.LEGEND_fontWeight, self.page.constants.LEGEND_fontStyle);
         self.page.canvas._text(
-            self.origin[0] + size[0] / 2,
-            axes_bounding_box.top - self.titleVerticalOffset,
+            self.origin[0] + size[0] / 2 + self.titleOffset[0],
+            axes_bounding_box.top - self.titleVerticalOffset + self.titleOffset[1],
             0, 1, 1, self.title, 0, 0);
     }
 };

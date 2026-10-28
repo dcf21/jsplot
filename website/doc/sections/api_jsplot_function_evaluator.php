@@ -70,7 +70,7 @@ function api_jsplot_function_evaluator($this_url)
             </td>
             <td>
                 An associative array of styling options for this dataset. Allowed key values are
-                <a href="documentation06.php#styling_options">listed here</a>.
+                <a href="<?php echo $const->server; ?>doc/documentation11.php#styling_options">listed here</a>.
             </td>
         </tr>
         <tr>

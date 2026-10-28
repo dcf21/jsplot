@@ -85,11 +85,17 @@ GraphicsCanvas.prototype._unsetTranslate = function () {
  * _strokeStyle - Set the color and line width to use when stroking lines
  * @param color {string} - HTML color string
  * @param line_width {number} - The line width to use when stroking lines
+ * @param [dash_pattern] {Array<number>} - Lengths of alternating dashes and gaps. Omit for a solid line.
+ * @param [line_cap] {string} - The line cap to use: "butt" (default), "round" or "square"
+ * @param [dash_offset] {number} - The distance into the dash pattern at which to start the line
  * @private
  */
-GraphicsCanvas.prototype._strokeStyle = function (color, line_width) {
+GraphicsCanvas.prototype._strokeStyle = function (color, line_width, dash_pattern, line_cap, dash_offset) {
     this._co.strokeStyle = color;
     this._co.lineWidth = line_width;
+    this._co.setLineDash(dash_pattern || []);
+    this._co.lineCap = line_cap || "butt";
+    this._co.lineDashOffset = dash_offset || 0;
     this._stroke_style = color;
     this._line_width = line_width;
 };

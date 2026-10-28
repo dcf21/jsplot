@@ -111,12 +111,12 @@ function api_jsplot_ellipse($this_url)
         <tr>
             <td class="code">major_axis</td>
             <td>Number</td>
-            <td>The major axis of the ellipse, in pixels</td>
+            <td>The semi-major axis of the ellipse (half the length of the major axis), in pixels</td>
         </tr>
         <tr>
             <td class="code">minor_axis</td>
             <td>Number</td>
-            <td>The minor axis of the ellipse, in pixels</td>
+            <td>The semi-minor axis of the ellipse (half the length of the minor axis), in pixels</td>
         </tr>
         <tr>
             <td class="code">position_angle</td>

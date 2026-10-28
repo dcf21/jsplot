@@ -32,7 +32,7 @@ function api_plot_styles($this_url)
 
     <p id="plot_styles">
         The table below lists the plot styles available in JSPlot. They should be selected using the
-        <a href="documentation06.php#plotStyle">plotStyle</a> setting passed to a
+        <a href="<?php echo $const->server; ?>doc/documentation11.php#plotStyle">plotStyle</a> setting passed to a
         <a href="<?php echo $const->server; ?>doc/documentation11.php#JSPlot_DataSet">
             <span class="code">JSPlot_DataSet</span>
         </a> instance.
@@ -155,6 +155,18 @@ function api_plot_styles($this_url)
             <td>Error range along the x-, y- and z-axes</td>
             <td>&ndash;</td>
             <td>(x, y, z, x_min, x_max, y_min, y_max, z_min, z_max)</td>
+        </tr>
+        <tr>
+            <td class="code">upperlimits</td>
+            <td>Each data point drawn as a bar with an arrow, marking an upper limit</td>
+            <td>(x, y)</td>
+            <td>(x, y, z)</td>
+        </tr>
+        <tr>
+            <td class="code">lowerlimits</td>
+            <td>Each data point drawn as a bar with an arrow, marking a lower limit</td>
+            <td>(x, y)</td>
+            <td>(x, y, z)</td>
         </tr>
         <tr>
             <td class="code">dots</td>

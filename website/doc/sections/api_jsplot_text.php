@@ -143,7 +143,7 @@ function api_jsplot_text($this_url)
                 <br/>
                 <span class="code">top</span> &ndash; Top alignment
                 <br/>
-                <span class="code">middle</span> &ndash; Central alignment
+                <span class="code">center</span> &ndash; Central alignment
                 <br/>
                 <span class="code">bottom</span> &ndash; Bottom alignment
             </td>

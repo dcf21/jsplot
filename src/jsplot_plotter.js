@@ -506,7 +506,7 @@ JSPlot_Plotter.prototype.renderDataSet = function (graph, data, style, a1_name, 
                 p3 = graph.projectPoint(x0, self.graph.boxFrom, 0, a1, a2, a3, true);
 
                 self.page.canvas._fillStyle(data.workspace.styleFinal.fillColor.toHTML());
-                self.page.canvas._strokeStyle(data.workspace.styleFinal.color.toHTML(), data.workspace.styleFinal.lineWidth);
+                self.page.styling.setLineType(data.workspace.styleFinal.color.toHTML(), data.workspace.styleFinal.lineType, data.workspace.styleFinal.lineWidth);
                 self.page.canvas._beginPath();
                 self.page.canvas._moveTo(p0['xpos'], p0['ypos']);
                 self.page.canvas._lineTo(p1['xpos'], p1['ypos']);
@@ -517,7 +517,7 @@ JSPlot_Plotter.prototype.renderDataSet = function (graph, data, style, a1_name, 
             });
         } else {
             if (style !== "boxes") {
-                self.page.canvas._strokeStyle(data.workspace.styleFinal.color.toHTML(), data.workspace.styleFinal.lineWidth);
+                self.page.styling.setLineType(data.workspace.styleFinal.color.toHTML(), data.workspace.styleFinal.lineType, data.workspace.styleFinal.lineWidth);
                 self.page.canvas._beginPath();
             }
 
@@ -592,7 +592,7 @@ JSPlot_Plotter.prototype.renderDataSet = function (graph, data, style, a1_name, 
 
                 if (style === "boxes") {
                     self.page.canvas._fillStyle(data.workspace.styleFinal.fillColor.toHTML());
-                    self.page.canvas._strokeStyle(data.workspace.styleFinal.color.toHTML(), data.workspace.styleFinal.lineWidth / 2);
+                    self.page.styling.setLineType(data.workspace.styleFinal.color.toHTML(), data.workspace.styleFinal.lineType, data.workspace.styleFinal.lineWidth / 2);
                     self.page.canvas._beginPath();
                     self.page.canvas._moveTo(p0['xpos'], p0['ypos']);
                     self.page.canvas._lineTo(p1['xpos'], p1['ypos']);
@@ -631,7 +631,7 @@ JSPlot_Plotter.prototype.renderDataSet = function (graph, data, style, a1_name, 
             p3 = graph.projectPoint(x0, self.graph.boxFrom, 0, a1, a2, a3, true);
 
             self.page.canvas._fillStyle(data.workspace.styleFinal.fillColor.toHTML());
-            self.page.canvas._strokeStyle(data.workspace.styleFinal.color.toHTML(), data.workspace.styleFinal.lineWidth / 2);
+            self.page.styling.setLineType(data.workspace.styleFinal.color.toHTML(), data.workspace.styleFinal.lineType, data.workspace.styleFinal.lineWidth / 2);
             self.page.canvas._beginPath();
             self.page.canvas._moveTo(p0['xpos'], p0['ypos']);
             self.page.canvas._lineTo(p1['xpos'], p1['ypos']);
@@ -651,7 +651,7 @@ JSPlot_Plotter.prototype.renderDataSet = function (graph, data, style, a1_name, 
             p0 = graph.projectPoint(x0, dataPoint[1], 0, a1, a2, a3, true);
             p1 = graph.projectPoint(x0, self.graph.boxFrom, 0, a1, a2, a3, true);
 
-            self.page.canvas._strokeStyle(data.workspace.styleFinal.color.toHTML(), data.workspace.styleFinal.lineWidth);
+            self.page.styling.setLineType(data.workspace.styleFinal.color.toHTML(), data.workspace.styleFinal.lineType, data.workspace.styleFinal.lineWidth);
             self.page.canvas._beginPath();
             self.page.canvas._moveTo(p0['xpos'], p0['ypos']);
             self.page.canvas._lineTo(p1['xpos'], p1['ypos']);

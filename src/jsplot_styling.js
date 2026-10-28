@@ -32,57 +32,69 @@ function JSPlot_Styling(page) {
 
 /**
  * setLineType - switch the drawing context of this.page to use a particular numbered line type
- * @param color - The JSPlot_Color object representing the color we are to draw with
- * @param lineType - The integer index of the line type we are to use
- * @param lineWidth - The width of the line to draw
- * @param offset - The offset to apply to the line type
+ * @param color {string} - HTML color string of the color we are to draw with
+ * @param lineType {number} - The integer index of the line type we are to use (1 is solid)
+ * @param lineWidth {number} - The width of the line to draw
+ * @param [offset] {number} - The distance into the dash pattern at which to start the line
  */
 JSPlot_Styling.prototype.setLineType = function (color, lineType, lineWidth, offset) {
     var dash_pattern;
+    var line_cap;
+    var lw = lineWidth;
 
     lineType = (lineType - 1) % 9;
     while (lineType < 0) lineType += 9;
 
+    // Dots are zero-length dashes, which are made visible by round line caps
     switch (lineType) {
         case 0:
             // solid
-            dash_pattern = [offset];
+            dash_pattern = [];
+            line_cap = "butt";
             break;
         case 1:
             // dashed
-            dash_pattern = [2 * lineWidth, offset];
+            dash_pattern = [2 * lw];
+            line_cap = "butt";
             break;
         case 2:
             // dotted
-            dash_pattern = [2 * lineWidth, offset];
+            dash_pattern = [0, 2 * lw];
+            line_cap = "round";
             break;
         case 3:
             // dash-dotted
-            dash_pattern = [2 * lineWidth, 2 * lineWidth, 2 * lineWidth, offset];
+            dash_pattern = [0, 2 * lw, 2 * lw, 2 * lw];
+            line_cap = "round";
             break;
         case 4:
             // long dash
-            dash_pattern = [7 * lineWidth, 2 * lineWidth, offset];
+            dash_pattern = [7 * lw, 2 * lw];
+            line_cap = "butt";
             break;
         case 5:
             // long dash - dot
-            dash_pattern = [7 * lineWidth, 2 * lineWidth, 2 * lineWidth, offset];
+            dash_pattern = [7 * lw, 2 * lw, 0, 2 * lw];
+            line_cap = "round";
             break;
         case 6:
             // long dash - dot dot
-            dash_pattern = [7 * lineWidth, 2 * lineWidth, 2 * lineWidth, 2 * lineWidth, offset];
+            dash_pattern = [7 * lw, 2 * lw, 0, 2 * lw, 0, 2 * lw];
+            line_cap = "round";
             break;
         case 7:
             // long dash - dot dot dot
-            dash_pattern = [7 * lineWidth, 2 * lineWidth, 2 * lineWidth, 2 * lineWidth, 2 * lineWidth, offset];
+            dash_pattern = [7 * lw, 2 * lw, 0, 2 * lw, 0, 2 * lw, 0, 2 * lw];
+            line_cap = "round";
             break;
         case 8:
             // long dash - dash
-            dash_pattern = [7 * lineWidth, 2 * lineWidth, 2 * lineWidth, 2 * lineWidth, offset];
+            dash_pattern = [7 * lw, 2 * lw, 2 * lw, 2 * lw];
+            line_cap = "butt";
             break;
     }
 
-    this.page.canvas._strokeStyle(color, lineWidth);
+    this.page.canvas._strokeStyle(color, lineWidth, dash_pattern, line_cap, offset || 0);
 };
 
 /**

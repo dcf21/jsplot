@@ -258,7 +258,7 @@ JSPlot_LineDraw.prototype.renderLine = function () {
     var i, j;
 
     if (!this.page.threeDimensionalBuffer.active) {
-        self.page.canvas._strokeStyle(this.color, this.line_width);
+        self.page.styling.setLineType(this.color, this.line_type, this.line_width, 0);
         self.page.canvas._beginPath();
 
         for (i = 0; i < this.line_list.length; i++) {
@@ -271,19 +271,25 @@ JSPlot_LineDraw.prototype.renderLine = function () {
         self.page.canvas._stroke();
     } else {
         for (i = 0; i < this.line_list.length; i++) {
+            // Each segment is stroked separately, so track distance along the line to keep the dash pattern continuous
+            var distance = 0;
+
             for (j = 1; j < this.line_list[i].length; j++) {
                 var depth = self.line_list[i][j][2];
 
-                var renderer = function (i, j) {
+                var renderer = function (i, j, dash_offset) {
                     return function () {
-                        self.page.canvas._strokeStyle(self.color, self.line_width);
+                        self.page.styling.setLineType(self.color, self.line_type, self.line_width, dash_offset);
                         self.page.canvas._beginPath();
                         self.page.canvas._moveTo(self.line_list[i][j - 1][0], self.line_list[i][j - 1][1]);
                         self.page.canvas._lineTo(self.line_list[i][j][0], self.line_list[i][j][1]);
                         self.page.canvas._stroke();
 
                     }
-                }(i, j);
+                }(i, j, distance);
+
+                distance += Math.hypot(self.line_list[i][j][0] - self.line_list[i][j - 1][0],
+                    self.line_list[i][j][1] - self.line_list[i][j - 1][1]);
 
                 this.page.threeDimensionalBuffer.addItem(depth, renderer);
             }

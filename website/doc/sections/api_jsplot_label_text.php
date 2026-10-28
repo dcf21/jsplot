@@ -84,7 +84,8 @@ function api_jsplot_label_text($this_url)
                 </a> instance
             </td>
             <td>
-                The horizontal axis along which the position of this text label is specified.
+                The horizontal axis along which the position of this text label is specified. Required. Pass one of the graph's own axes, for example
+                <span class="code">my_graph.axes['x1']</span>.
             </td>
         </tr>
         <tr>
@@ -96,7 +97,8 @@ function api_jsplot_label_text($this_url)
                 </a> instance
             </td>
             <td>
-                The vertical axis along which the position of this text label is specified.
+                The vertical axis along which the position of this text label is specified. Required. Pass one of the graph's own axes, for example
+                <span class="code">my_graph.axes['y1']</span>.
             </td>
         </tr>
         <tr>
@@ -108,7 +110,8 @@ function api_jsplot_label_text($this_url)
                 </a> instance
             </td>
             <td>
-                The Z-axis along which the position of this text label is specified (3D plots only).
+                The Z-axis along which the position of this text label is specified. Required, even on 2D graphs.
+                Pass one of the graph's own axes, for example <span class="code">my_graph.axes['z1']</span>.
             </td>
         </tr>
         <tr>
@@ -139,7 +142,7 @@ function api_jsplot_label_text($this_url)
                 Number
             </td>
             <td>
-                A scaling factor to apply to the font size of this text label. Default: 13
+                The font size for this text label (pixels). Default: 13
             </td>
         </tr>
         <tr>

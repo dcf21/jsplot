@@ -661,7 +661,7 @@ JSPlot_Axis.prototype.render = function (page, right_side, x0, y0, z0, x1, y1, z
                     var xlab = tic_x1 + (left_side ? -1.0 : 1.0) * Math.sin(theta_axis + Math.PI / 2) * page.constants.AXES_TEXTGAP + tic_lab_xoff;
                     var ylab = tic_y1 + (left_side ? -1.0 : 1.0) * Math.cos(theta_axis + Math.PI / 2) * page.constants.AXES_TEXTGAP;
 
-                    page.canvas._translate(xlab, ylab, self.tickLabelRotation);
+                    page.canvas._translate(xlab, ylab, theta);
                     page.canvas._textStyle(page.constants.LEGEND_fontFamily,
                         page.constants.LEGEND_fontSize * self.graph.fontSize * 1.1,
                         page.constants.LEGEND_fontWeight, page.constants.LEGEND_fontStyle);
@@ -675,7 +675,7 @@ JSPlot_Axis.prototype.render = function (page, right_side, x0, y0, z0, x1, y1, z
 
     // Write axis label
     if (label && self.workspace.labelFinal !== null) {
-        theta = -self.labelRotate;
+        theta = -self.labelRotate * Math.PI / 180;
         theta_pinpoint = theta + Math.PI * left_side; // Angle around textbox where it is anchored
         label_alignment = this.axis_tick_text_alignment(theta_pinpoint);
 

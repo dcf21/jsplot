@@ -136,9 +136,9 @@ function api_jsplot_graph($this_url)
         </tr>
         <tr>
             <td class="code">bar</td>
-            <td>Boolean</td>
+            <td>Number</td>
             <td>
-                Not implemented.
+                Not implemented. Default: 1.
             </td>
         </tr>
         <tr>
@@ -231,7 +231,8 @@ function api_jsplot_graph($this_url)
             <td class="code">keyOffset</td>
             <td>Array of two numbers</td>
             <td>
-                This is used to manually tweak the position of the graph legend, in pixels.
+                This is used to manually tweak the position of the graph legend, in pixels. The first number
+                moves the legend to the right, and the second moves it down the canvas.
                 Default <span class="code">[0, 0]</span>.
             </td>
         </tr>
@@ -295,7 +296,8 @@ function api_jsplot_graph($this_url)
             <td class="code">titleOffset</td>
             <td>Array of two numbers</td>
             <td>
-                This is used to manually tweak the position of the title of the graph, in pixels.
+                This is used to manually tweak the position of the title of the graph, in pixels. The first
+                number moves the title to the right, and the second moves it down the canvas.
                 Default <span class="code">[0, 0]</span>.
             </td>
         </tr>
@@ -393,6 +395,14 @@ function api_jsplot_graph($this_url)
                     <span class="code">JSPlot_Axis</span>
                 </a> instance
                 (3D plots only)
+            </td>
+        </tr>
+        <tr>
+            <td class="code">z_index</td>
+            <td>Number</td>
+            <td>
+                The stack order of the graph on the canvas. An element with greater stack order is always in front
+                of an element with a lower stack order. Default: 0.
             </td>
         </tr>
         </tbody>

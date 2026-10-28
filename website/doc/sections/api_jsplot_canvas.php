@@ -35,8 +35,8 @@ function api_jsplot_canvas($this_url)
     <p>
         Instances of the <span class="code">JSPlot_Canvas</span> class are used to create a new drawing canvas onto
         which to add charts and other vector graphics objects. Once a new canvas has been populated, call the
-        <span class="code">renderToCanvas</span> method to render its contents onto an HTML5
-        <span class="code">&lt;canvas&gt;</span> element. Alternatively, the <span class="code">renderToPNG</span>
+        <span class="code">renderToCanvas</span> method to render its contents into an HTML element on the
+        page, such as a <span class="code">&lt;div&gt;</span>. Alternatively, the <span class="code">renderToPNG</span>
         and <span class="code">renderToSVG</span> methods render the canvas to PNG and SVG files respectively.
     </p>
 
@@ -139,7 +139,7 @@ function api_jsplot_canvas($this_url)
             </td>
             <td>
                 Choose whether a button should appear beneath the plot, inviting the user to download a copy of the data
-                plotted on the first graph on the canvas, in CSV format.
+                plotted on all of the graphs on the canvas, in CSV format.
             </td>
         </tr>
         </tbody>
@@ -171,11 +171,15 @@ function api_jsplot_canvas($this_url)
         <tr>
             <td class="code">renderToCanvas</td>
             <td>
-                <span class="code">target_element</span> (HTML element)
+                <span class="code">target_element</span> (HTML container element, e.g. a
+                <span class="code">&lt;div&gt;</span>)
             </td>
             <td>
-                Render the drawing canvas onto an HTML5 drawing canvas. The drawing canvas is resized to accommodate
-                the objects on the JSPlot canvas.
+                Render the drawing canvas into the target element. The existing contents of the target element are
+                replaced with a new HTML5 <span class="code">&lt;canvas&gt;</span> element, followed by any export
+                buttons enabled in the settings. The width of the target element sets the page width used to lay
+                out the graphs, and the HTML5 canvas is resized to accommodate the objects on the JSPlot canvas.
+                The plot is re-rendered automatically whenever the browser window is resized.
             </td>
         </tr>
         <tr>
@@ -230,8 +234,8 @@ function api_jsplot_canvas($this_url)
                 <span class="code">page_width</span> (number)
             </td>
             <td>
-                Render the contents of the canvas to a PNG file, and redirect the web browser to show the contents
-                of that PNG file. If specified, the argument <span class="code">page_width</span> should indicate
+                Render the contents of the canvas to a PNG file, and open a new browser window showing that PNG
+                image. (In Internet Explorer, the PNG file is downloaded instead.) If specified, the argument <span class="code">page_width</span> should indicate
                 the width of the PNG file in pixels.
             </td>
         </tr>
@@ -252,8 +256,9 @@ function api_jsplot_canvas($this_url)
                 None
             </td>
             <td>
-                Render the data shown on the first graph on the canvas into CSV, and return the contents of that CSV
-                file as a string.
+                Render the data shown on all of the graphs on the canvas into CSV, and return the contents of that
+                CSV file as a string. Each graph's title, and each dataset's title, is written on its own line above
+                the data it labels.
             </td>
         </tr>
         </tbody>

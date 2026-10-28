@@ -121,11 +121,17 @@ GraphicsSVG.prototype._unsetTranslate = function () {
  * _strokeStyle - Set the color and line width to use when stroking lines
  * @param color {string} - HTML color string
  * @param line_width {number} - The line width to use when stroking lines
+ * @param [dash_pattern] {Array<number>} - Lengths of alternating dashes and gaps. Omit for a solid line.
+ * @param [line_cap] {string} - The line cap to use: "butt" (default), "round" or "square"
+ * @param [dash_offset] {number} - The distance into the dash pattern at which to start the line
  * @private
  */
-GraphicsSVG.prototype._strokeStyle = function (color, line_width) {
+GraphicsSVG.prototype._strokeStyle = function (color, line_width, dash_pattern, line_cap, dash_offset) {
     this._stroke_style = color;
     this._line_width = line_width;
+    this._dash_pattern = dash_pattern || [];
+    this._line_cap = line_cap || "butt";
+    this._dash_offset = dash_offset || 0;
 };
 
 /**
@@ -312,7 +318,7 @@ GraphicsSVG.prototype.__realisePath = function (style) {
         } else if (item["type"] === "circle") {
             text += '<circle cx="' + item["path"][0] + '" cy="' + item["path"][1] + '" r="' + item["path"][2] + '" ' + style + ' />';
         } else if (item["type"] === "ellipse") {
-            text += '<ellipse cx="' + item["path"][0] + '" cy="' + item["path"][1] + '" rx="' + item["path"][2] + '" ry="' + item["path"][3] + '" transform="rotate(' + item["path"][4] + ')" ' + style + ' />';
+            text += '<ellipse cx="' + item["path"][0] + '" cy="' + item["path"][1] + '" rx="' + item["path"][2] + '" ry="' + item["path"][3] + '" transform="rotate(' + item["path"][4] + ' ' + item["path"][0] + ' ' + item["path"][1] + ')" ' + style + ' />';
         } else if (item["type"] === "polygon") {
             text += '<path d="';
             text += item["path"].join(" ");
@@ -328,6 +334,11 @@ GraphicsSVG.prototype.__realisePath = function (style) {
  */
 GraphicsSVG.prototype._stroke = function () {
     var style = 'fill="none" stroke="' + this._stroke_style + '" stroke-width="' + this._line_width + '"';
+    if (this._dash_pattern && (this._dash_pattern.length > 0)) {
+        style += ' stroke-dasharray="' + this._dash_pattern.join(',') + '"';
+        if (this._dash_offset) style += ' stroke-dashoffset="' + this._dash_offset + '"';
+    }
+    if (this._line_cap && (this._line_cap !== "butt")) style += ' stroke-linecap="' + this._line_cap + '"';
     var l = this._contextStack.length - 1;
     this._contextStack[l]["children"].push({
         "open": this.__realisePath(style),

@@ -385,6 +385,10 @@ JSPlot_Plot_Legend.prototype.calculateLayout = function () {
         }
     }
 
+    // Apply user-specified tweak to the position of the legend
+    x_offset += self.graph.keyOffset[0];
+    y_offset += self.graph.keyOffset[1];
+
     // Finished layout of legend. Now store settings for later use.
     self.x_offset = x_offset;
     self.y_offset = y_offset;
@@ -436,7 +440,7 @@ JSPlot_Plot_Legend.prototype.render = function () {
             (style === 'lines') || (style === 'linespoints') || (style === 'impulses') ||
             (style === 'steps') || (style === 'fsteps') || (style === 'histeps')
         ) {
-            self.page.canvas._strokeStyle(plot_style.color.toHTML(), 1);
+            self.page.styling.setLineType(plot_style.color.toHTML(), plot_style.lineType, 1, 0);
             self.page.canvas._beginPath();
             self.page.canvas._moveTo(x, y);
             self.page.canvas._lineTo(x + 18, y);
@@ -447,7 +451,11 @@ JSPlot_Plot_Legend.prototype.render = function () {
         if (
             (style === 'boxes') || (style === 'wboxes') || (style === 'surface')
         ) {
-            self.page.canvas._strokeStyle(plot_style.color.toHTML(), 1);
+            if (style === 'surface') {
+                self.page.canvas._strokeStyle(plot_style.color.toHTML(), 1);
+            } else {
+                self.page.styling.setLineType(plot_style.color.toHTML(), plot_style.lineType, 1, 0);
+            }
             self.page.canvas._fillStyle(plot_style.fillColor.toHTML());
             self.page.canvas._beginPath();
             self.page.canvas._rect(x + 2, y - 7, 14, 14);

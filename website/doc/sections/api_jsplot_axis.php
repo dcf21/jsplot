@@ -39,8 +39,8 @@ function api_jsplot_axis($this_url)
         <a href="<?php echo $const->server; ?>doc/documentation11.php#JSPlot_Graph">
             <span class="code">JSPlot_Graph</span>
         </a> class.
-        However, you can configure the <a href="#JSPlot_Axis_settings">settings</a>associated with each axis
-        by passing the <a href="documentation06.php#config_x1_axis">appropriate settings</a> to the
+        However, you can configure the <a href="#JSPlot_Axis_settings">settings</a> associated with each axis
+        by passing the <a href="<?php echo $const->server; ?>doc/documentation11.php#config_x1_axis">appropriate settings</a> to the
         <a href="<?php echo $const->server; ?>doc/documentation11.php#JSPlot_Graph">
             <span class="code">JSPlot_Graph</span>
         </a> instance.
@@ -129,6 +129,7 @@ function api_jsplot_axis($this_url)
                 String indicating the kinds of arrowhead to place on the axis. Options are:
                 <span class="code">none</span> &ndash; No arrowhead (default),
                 <span class="code">single</span> &ndash; An arrow on the upper end of the axis,
+                <span class="code">back</span> &ndash; An arrow on the lower end of the axis,
                 <span class="code">double</span> &ndash; An arrow on both ends of the axis.
             </td>
         </tr>
@@ -195,7 +196,9 @@ function api_jsplot_axis($this_url)
             <td class="code">labelRotate</td>
             <td>Number</td>
             <td>
-                A rotation to apply to the label written next to this axis (degrees). Default: 0
+                A rotation to apply to the label written next to this axis, in degrees, measured anticlockwise.
+                The label is always kept the right way up, so rotations are effectively limited to a half turn.
+                Default: 0
             </td>
         </tr>
         <tr>
@@ -253,7 +256,7 @@ function api_jsplot_axis($this_url)
             <td>
                 Boolean indicating whether this axis should scroll when the user clicks and drags the graph (providing
                 that the
-                <a href="documentation06.php#JSPlot_Graph_interactiveMode"><span class="code">interactiveMode</span></a>
+                <a href="<?php echo $const->server; ?>doc/documentation11.php#JSPlot_Graph_interactiveMode"><span class="code">interactiveMode</span></a>
                 setting on the
                 <a href="<?php echo $const->server; ?>doc/documentation11.php#JSPlot_Graph">
                     <span class="code">JSPlot_Graph</span>
@@ -297,8 +300,8 @@ function api_jsplot_axis($this_url)
             <td class="code">tickLabelRotation</td>
             <td>Number</td>
             <td>
-                Specify an arbitrary rotation to apply to the tick labels written along this axis (degrees).
-                Default: 0
+                Specify an arbitrary rotation to apply to the tick labels written along this axis, in degrees,
+                measured anticlockwise. For example, 90 makes the labels read upwards. Default: 0
             </td>
         </tr>
         <tr>
@@ -306,7 +309,7 @@ function api_jsplot_axis($this_url)
             <td>Assocative array</td>
             <td>
                 Configure the minor (small, unlabelled) tick markers placed along the axis. The allowed settings are
-                <a href="#tick_settings">listed below</a>.
+                <a href="#JSPlot_AxisTics">listed below</a>.
             </td>
         </tr>
         <tr>
@@ -314,7 +317,7 @@ function api_jsplot_axis($this_url)
             <td>Assocative array</td>
             <td>
                 Configure the major (larger, labelled) tick markers placed along the axis. The allowed settings are
-                <a href="#tick_settings">listed below</a>.
+                <a href="#JSPlot_AxisTics">listed below</a>.
             </td>
         </tr>
         <tr>
@@ -331,7 +334,7 @@ function api_jsplot_axis($this_url)
             <td>
                 Boolean indicating whether this axis should zoom when the user scrolls the scroll-wheel, or uses
                 a pinch gesture on a touchscreen device.
-                Default: <span class="code">true</span>
+                Default: <span class="code">false</span>
             </td>
         </tr>
         </tbody>

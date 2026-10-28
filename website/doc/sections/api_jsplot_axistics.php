@@ -35,8 +35,8 @@ function api_jsplot_axistics($this_url)
     <p>
         The following configuration parameters can be passed in an associative array to the
         <span class="code">ticks</span> and <span class="code">ticksMinor</span> settings of
-        <a href="<?php echo $const->server; ?>doc/documentation11.php#JSPlot_Graph">
-            <span class="code">JSPlot_Graph</span>
+        <a href="<?php echo $const->server; ?>doc/documentation12.php#JSPlot_Axis">
+            <span class="code">JSPlot_Axis</span>
         </a> instances:
     </p>
 
