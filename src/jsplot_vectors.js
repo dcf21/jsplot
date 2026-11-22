@@ -190,16 +190,11 @@ JSPlot_Vector.prototype.dot_product = function (other) {
  * @returns {number} - Angle between two vectors
  */
 JSPlot_Vector.prototype.angle_with = function (other) {
-    var dot = this.dot_product(other);
-    var mag1 = this.abs();
-    var mag2 = other.abs();
-    var angle_cosine = dot / mag1 / mag2;
-
-    // Avoid domain errors in inverse cosine
-    if (angle_cosine > 1) angle_cosine = 1;
-    if (angle_cosine < -1) angle_cosine = -1;
-
-    return Math.acos(angle_cosine);
+    // Use atan2(|a x b|, a.b) rather than acos(a.b / |a||b|). The inverse cosine cannot resolve angles smaller than
+    // about 1.5e-8 radians, because their cosines all round to 1.0 in double precision.
+    var sine_term = this.cross_product(other).abs();
+    var cosine_term = this.dot_product(other);
+    return Math.atan2(sine_term, cosine_term);
 };
 
 /**
