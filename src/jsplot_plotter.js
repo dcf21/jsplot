@@ -429,6 +429,53 @@ JSPlot_Plotter.prototype.update_axis_usage = function (data, style, a1, a2, a3) 
     return 0;
 };
 
+/**
+ * recordHoverPoints - Record where the data points in a data set are drawn on the canvas, so that they can display
+ * hover texts and respond to double-clicks. This is used for all plot styles in which a data point is represented by a
+ * single position, rather than by a bar or an arrow.
+ * @param graph {JSPlot_Graph} - The graph we plot this data set onto
+ * @param data {JSPlot_DataSet} - The dataset that we are plotting
+ * @param a1 {JSPlot_Axis} - The axis we are using as an x axis
+ * @param a2 {JSPlot_Axis} - The axis we are using as an y axis
+ * @param a3 {JSPlot_Axis} - The axis we are using as an z axis
+ */
+JSPlot_Plotter.prototype.recordHoverPoints = function (graph, data, a1, a2, a3) {
+    /** @type {JSPlot_Plotter} */
+    var self = this;
+
+    // Don't waste time on data sets which don't respond to the mouse
+    if ((data.hoverText === null) && (data.doubleClickAction === null)) return;
+
+    $.each(data.data, function (index, dataPoint) {
+        var position = graph.projectPoint(dataPoint[0], dataPoint[1], graph.threeDimensional ? dataPoint[2] : 0,
+            a1, a2, a3, false);
+        self.page.hoverAddPoint(data, index, position['xpos'], position['ypos']);
+    });
+};
+
+/**
+ * clipToGraph - Clip a rectangle, or a horizontal or vertical line, to the area within the axes of a graph
+ * @param graph {JSPlot_Graph} - The graph
+ * @param p0 {{xpos: number, ypos: number}} - One corner of the rectangle, or one end of the line
+ * @param p1 {{xpos: number, ypos: number}} - The opposite corner of the rectangle, or the other end of the line
+ * @returns {Array<number>} - The clipped coordinates [x_min, y_min, x_max, y_max]. If nothing is visible, these are NaN.
+ */
+JSPlot_Plotter.prototype.clipToGraph = function (graph, p0, p1) {
+    var output = [
+        Math.min(p0['xpos'], p1['xpos']), Math.min(p0['ypos'], p1['ypos']),
+        Math.max(p0['xpos'], p1['xpos']), Math.max(p0['ypos'], p1['ypos'])
+    ];
+    if (graph.clip && !graph.threeDimensional) {
+        // The height is negative when the y-axis runs up the canvas
+        var x_end = graph.origin[0] + graph.workspace.width_pixels;
+        var y_end = graph.origin[1] + graph.workspace.width_pixels * graph.workspace.aspect;
+        output[0] = Math.max(output[0], Math.min(graph.origin[0], x_end));
+        output[1] = Math.max(output[1], Math.min(graph.origin[1], y_end));
+        output[2] = Math.min(output[2], Math.max(graph.origin[0], x_end));
+        output[3] = Math.min(output[3], Math.max(graph.origin[1], y_end));
+    }
+    return ((output[0] <= output[2]) && (output[1] <= output[3])) ? output : [NaN, NaN, NaN, NaN];
+};
 
 /**
  * renderDataSet - Render a data set onto a canvas
@@ -452,6 +499,23 @@ JSPlot_Plotter.prototype.renderDataSet = function (graph, data, style, a1_name, 
     var a3 = graph.axes[a3_name];
 
     var renderer;
+
+    /**
+     * record_hover_box - Record where a bar is drawn on the canvas, so that it can respond to the mouse
+     * @param index {number} - The index of the bar within the data set
+     * @param p0 {{xpos: number, ypos: number}} - The position of one corner of the bar
+     * @param p1 {{xpos: number, ypos: number}} - The position of the opposite corner of the bar
+     */
+    var record_hover_box = function (index, p0, p1) {
+        var position = self.clipToGraph(graph, p0, p1);
+        self.page.hoverAddBox(data, index, position[0], position[1], position[2], position[3]);
+    };
+
+    // Record where data points are drawn, so that they can respond to the mouse. Bars and arrows are recorded below, as
+    // they are drawn.
+    if (["boxes", "wboxes", "impulses", "arrows_head", "arrows_nohead", "arrows_twohead"].indexOf(style) < 0) {
+        this.recordHoverPoints(graph, data, a1, a2, a3);
+    }
 
     if ((style === "lines") || (style === "linespoints")) {
         var line_draw = new JSPlot_LineDraw(graph.page, graph, a1, a2, a3,
@@ -504,6 +568,7 @@ JSPlot_Plotter.prototype.renderDataSet = function (graph, data, style, a1_name, 
                 p1 = graph.projectPoint(x1, dataPoint[1], 0, a1, a2, a3, true);
                 p2 = graph.projectPoint(x1, self.graph.boxFrom, 0, a1, a2, a3, true);
                 p3 = graph.projectPoint(x0, self.graph.boxFrom, 0, a1, a2, a3, true);
+                record_hover_box(index, p0, p2);
 
                 self.page.canvas._fillStyle(data.workspace.styleFinal.fillColor.toHTML());
                 self.page.styling.setLineType(data.workspace.styleFinal.color.toHTML(), data.workspace.styleFinal.lineType, data.workspace.styleFinal.lineWidth);
@@ -591,6 +656,7 @@ JSPlot_Plotter.prototype.renderDataSet = function (graph, data, style, a1_name, 
                 p3 = graph.projectPoint(x0, self.graph.boxFrom, 0, a1, a2, a3, true);
 
                 if (style === "boxes") {
+                    record_hover_box(i, p0, p2);
                     self.page.canvas._fillStyle(data.workspace.styleFinal.fillColor.toHTML());
                     self.page.styling.setLineType(data.workspace.styleFinal.color.toHTML(), data.workspace.styleFinal.lineType, data.workspace.styleFinal.lineWidth / 2);
                     self.page.canvas._beginPath();
@@ -629,6 +695,7 @@ JSPlot_Plotter.prototype.renderDataSet = function (graph, data, style, a1_name, 
             p1 = graph.projectPoint(x1, dataPoint[1], 0, a1, a2, a3, true);
             p2 = graph.projectPoint(x1, self.graph.boxFrom, 0, a1, a2, a3, true);
             p3 = graph.projectPoint(x0, self.graph.boxFrom, 0, a1, a2, a3, true);
+            record_hover_box(index, p0, p2);
 
             self.page.canvas._fillStyle(data.workspace.styleFinal.fillColor.toHTML());
             self.page.styling.setLineType(data.workspace.styleFinal.color.toHTML(), data.workspace.styleFinal.lineType, data.workspace.styleFinal.lineWidth / 2);
@@ -650,6 +717,9 @@ JSPlot_Plotter.prototype.renderDataSet = function (graph, data, style, a1_name, 
             x0 = dataPoint[0];
             p0 = graph.projectPoint(x0, dataPoint[1], 0, a1, a2, a3, true);
             p1 = graph.projectPoint(x0, self.graph.boxFrom, 0, a1, a2, a3, true);
+            var hover_position = self.clipToGraph(graph, p0, p1);
+            self.page.hoverAddLine(data, index,
+                hover_position[0], hover_position[1], hover_position[2], hover_position[3]);
 
             self.page.styling.setLineType(data.workspace.styleFinal.color.toHTML(), data.workspace.styleFinal.lineType, data.workspace.styleFinal.lineWidth);
             self.page.canvas._beginPath();
@@ -755,6 +825,8 @@ JSPlot_Plotter.prototype.renderDataSet = function (graph, data, style, a1_name, 
                     position[0]['xpos'], position[0]['ypos'], position[0]['zpos'],
                     position[1]['xpos'], position[1]['ypos'], position[1]['zpos'],
                     data.workspace.styleFinal.color, data.workspace.styleFinal.lineWidth, 1);
+                self.page.hoverAddLine(data, index,
+                    position[0]['xpos'], position[0]['ypos'], position[1]['xpos'], position[1]['ypos']);
             }
         });
     }

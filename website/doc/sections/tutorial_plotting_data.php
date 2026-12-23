@@ -232,6 +232,92 @@ JS); ?>
         <span class="code">"rotate"</span> lets the user rotate the graph by dragging it.
     </p>
 
+    <h4 id="hover_text">Hover texts and double-clicks</h4>
+
+    <p>
+        Data points can display information about themselves when the user hovers the mouse over them. To do this, set
+        <span class="code">hoverText</span> in a data set's styling options to a list of strings, with one entry for each
+        row of data. Use <span class="code">\n</span> to start a new line. To make data points act as links to other pages,
+        set <span class="code">doubleClickAction</span> to a list of URLs. Try hovering over the planets on this graph,
+        and double-clicking on them:
+    </p>
+
+    <?php tutorial_example("tutorial_hover_text", <<<'JS'
+var planets = ["Mercury", "Venus", "Earth", "Mars", "Jupiter", "Saturn", "Uranus", "Neptune"];
+var data = [[0.387, 0.241], [0.723, 0.615], [1, 1], [1.52, 1.88],
+            [5.20, 11.9], [9.58, 29.4], [19.2, 83.7], [30.0, 164]];
+
+var hover_text = [], urls = [];
+for (var i = 0; i < planets.length; i++) {
+    hover_text.push(planets[i] + "\nDistance: " + data[i][0] + " AU" +
+        "\nOrbital period: " + data[i][1] + " years");
+    urls.push("https://en.wikipedia.org/wiki/" + planets[i] + (planets[i] === "Mercury" ? "_(planet)" : ""));
+}
+
+var canvas = new JSPlot_Canvas({
+    "my_graph": new JSPlot_Graph([
+        new JSPlot_DataSet("", {
+            "plotStyle": "points",
+            "pointSize": 2,
+            "hoverText": hover_text,
+            "doubleClickAction": urls
+        }, data)
+    ], {
+        "x1_axis": {"label": "Distance from Sun / AU", "log": true, "min": 0.2, "max": 50},
+        "y1_axis": {"label": "Orbital period / years", "log": true, "min": 0.1, "max": 300}
+    })
+}, {});
+
+canvas.renderToCanvas($("#tutorial_hover_text")[0]);
+JS); ?>
+
+    <p>
+        On touch screens, tapping on a data point displays its text, and double-tapping has the same effect as
+        double-clicking.
+    </p>
+
+    <p>
+        Both settings can alternatively be functions, which are passed the row of data that the user is pointing at, its
+        position in the list of data (counting from zero), and the
+        <a href="<?php echo $const->server; ?>doc/documentation11.php#JSPlot_DataSet"><span class="code">JSPlot_DataSet</span></a>
+        it belongs to. This is useful when the text can be worked out from the data itself, or when double-clicking
+        should do something other than visiting another page. In this bar chart, double-clicking on a bar changes the
+        title of the graph:
+    </p>
+
+    <?php tutorial_example("tutorial_hover_function", <<<'JS'
+var months = ["January", "February", "March", "April", "May", "June"];
+var rainfall = [[1, 55], [2, 41], [3, 42], [4, 44], [5, 49], [6, 45]];
+
+var graph = new JSPlot_Graph([
+    new JSPlot_DataSet("Rainfall", {
+        "plotStyle": "boxes",
+        "fillColor": new JSPlot_Color(0.6, 0.8, 1, 1),
+        "hoverText": function (dataPoint, index, dataSet) {
+            return months[index] + "\n" + dataSet.title + ": " + dataPoint[1] + " mm";
+        },
+        "doubleClickAction": function (dataPoint, index) {
+            graph.configure({"title": "You chose " + months[index]});
+            canvas.renderToCanvas($("#tutorial_hover_function")[0]);
+        }
+    }, rainfall)
+], {
+    "title": "Double-click on a bar",
+    "boxWidth": 0.8,
+    "boxFrom": 0,
+    "x1_axis": {"label": "Month"},
+    "y1_axis": {"label": "Rainfall / mm", "min": 0, "max": 60}
+});
+
+var canvas = new JSPlot_Canvas({"my_graph": graph}, {});
+canvas.renderToCanvas($("#tutorial_hover_function")[0]);
+JS); ?>
+
+    <p>
+        See the <a href="<?php echo $const->server; ?>doc/documentation11.php#hoverText">
+            <span class="code">JSPlot_DataSet</span> API reference</a> for more details.
+    </p>
+
     <h4 id="annotations">Annotations</h4>
 
     <p>

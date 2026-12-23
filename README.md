@@ -25,6 +25,9 @@ Options are provided to make plots either static or interactive. In the latter c
 to scroll the axes or use the mouse wheel to zoom in/out. Such interactive charts are fully compatible with touch-screen
 devices, where pinch gestures are used to zoom.
 
+Data points can display information when the user hovers the mouse over them, and can act as links to other web pages
+when the user double-clicks on them.
+
 Supported output media include HTML5 canvas objects, PNG files, and SVG files.
 
 ### Directory structure

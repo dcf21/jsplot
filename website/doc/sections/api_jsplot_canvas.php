@@ -179,7 +179,11 @@ function api_jsplot_canvas($this_url)
                 replaced with a new HTML5 <span class="code">&lt;canvas&gt;</span> element, followed by any export
                 buttons enabled in the settings. The width of the target element sets the page width used to lay
                 out the graphs, and the HTML5 canvas is resized to accommodate the objects on the JSPlot canvas.
-                The plot is re-rendered automatically whenever the browser window is resized.
+                The plot is re-rendered automatically whenever the browser window is resized. If any data sets have
+                <a href="<?php echo $const->server; ?>doc/documentation11.php#hoverText"><span class="code">hoverText</span></a>
+                or
+                <a href="<?php echo $const->server; ?>doc/documentation11.php#doubleClickAction"><span class="code">doubleClickAction</span></a>
+                settings, then their data points respond to the mouse.
             </td>
         </tr>
         <tr>

@@ -290,8 +290,76 @@ function api_jsplot_dataset($this_url)
                 A scaling factor to apply to the size of all the points drawn for this dataset. Default: 1
             </td>
         </tr>
+        <tr id="hoverText">
+            <td class="code">hoverText</td>
+            <td>
+                Array of strings, or function
+            </td>
+            <td>
+                <p>
+                    The text to display next to the mouse pointer when the user hovers over each data point. If null,
+                    no text is displayed. Default: null. This can be either:
+                </p>
+                <ul>
+                    <li>
+                        An array of strings, with one entry for each row of <span class="code">data</span>. Entries
+                        which are null or blank strings display no text.
+                    </li>
+                    <li>
+                        A function, which is called with the arguments
+                        <span class="code">(dataPoint, index, dataSet)</span> each time that the text for a data point
+                        is needed. <span class="code">dataPoint</span> is the row of <span class="code">data</span>
+                        that the user is hovering over, <span class="code">index</span> is its position within
+                        <span class="code">data</span> (counting from zero), and <span class="code">dataSet</span> is
+                        the <span class="code">JSPlot_DataSet</span> instance. It should return a string, or null to
+                        display no text.
+                    </li>
+                </ul>
+                <p>
+                    Text is displayed exactly as supplied, so any HTML tags within it are not interpreted. Use newline
+                    characters (<span class="code">\n</span>) to split the text over several lines.
+                </p>
+            </td>
+        </tr>
+        <tr id="doubleClickAction">
+            <td class="code">doubleClickAction</td>
+            <td>
+                Array of strings, or function
+            </td>
+            <td>
+                <p>
+                    What to do when the user double-clicks on each data point, or double-taps on it on a touch screen. If
+                    null, nothing happens. Default: null. This can be either:
+                </p>
+                <ul>
+                    <li>
+                        An array of URLs, with one entry for each row of <span class="code">data</span>.
+                        Double-clicking on a data point takes the user to its URL. Nothing happens when the user
+                        double-clicks on data points whose entries are null.
+                    </li>
+                    <li>
+                        A function, which is called when the user double-clicks on any data point. Its arguments are the
+                        same as for <a href="#hoverText"><span class="code">hoverText</span></a>, and its return value
+                        is ignored.
+                    </li>
+                </ul>
+                <p>
+                    The mouse pointer turns into a hand when it is over a data point which can be double-clicked.
+                </p>
+            </td>
+        </tr>
         </tbody>
     </table>
+
+    <p>
+        The <span class="code">hoverText</span> and <span class="code">doubleClickAction</span> settings work with all
+        <a href="<?php echo $const->server; ?>doc/documentation13.php">plot styles</a>. In bar charts, the user can point
+        anywhere within a bar. In the <span class="code">impulses</span> and <span class="code">arrows</span> styles, they
+        can point anywhere along the length of each line. In all other styles, they can point anywhere close to the
+        position of the data point, and the closest data point is selected. These settings only affect plots displayed
+        with the <a href="<?php echo $const->server; ?>doc/documentation10.php#JSPlot_Canvas"><span class="code">JSPlot_Canvas</span></a>
+        class's <span class="code">renderToCanvas</span> method, and not plots which are exported to PNG or SVG files.
+    </p>
 
     <?php
 }

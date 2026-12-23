@@ -46,6 +46,7 @@ $sections = [
     ["second_axis", "Plotting against a second axis"],
     ["dates_and_times", "Dates and times"],
     ["interactive_graphs", "Interactive graphs"],
+    ["hover_text", "Hover texts and double-clicks"],
     ["annotations", "Annotations"],
 ];
 contents_panel($this_url, $sections);
