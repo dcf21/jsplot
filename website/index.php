@@ -62,10 +62,10 @@ $pageTemplate->header($pageInfo);
         </p>
         <p>
             You can find out more by browsing the
-            <a href="demos.php">gallery of demos</a>,
+            <a href="demos/demos.php">gallery of demos</a>,
             which includes the source-code used to generate each example. A more formal description of JSPlot's API
             can be found
-            <a href="documentation.php">here</a>.
+            <a href="doc/documentation.php">here</a>.
         </p>
     </div>
 

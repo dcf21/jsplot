@@ -92,6 +92,17 @@ function toInt(value) {
 }
 
 /**
+ * Escape any special characters in a string of plain text, so that it can be inserted into HTML or SVG code
+ * @param text {?string} - The plain text to escape
+ * @returns {string} - The escaped text. This is blank if the input is null or undefined.
+ */
+function textToHtml(text) {
+    return String((text === null) || (text === undefined) ? "" : text)
+        .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+}
+
+/**
  * Fetch the position of the pointer relative to a parent element
  * @param e {MouseEvent|Touch} - Javascript event descriptor from which to extract pointer position
  * @param name {jQuery} - The jQuery element relative to which we measure pointer position

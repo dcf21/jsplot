@@ -67,7 +67,7 @@ RewriteRule ^/?(.*) https://%{SERVER_NAME}/$1 [R,L]
 
         # Standard Apache settings, plus redirects to catch alternative hostnames
         out.write("""\
-Options +Indexes
+Options -Indexes
 DirectoryIndex index.php
 AddType application/pdf .pdf
 AddType application/json .json

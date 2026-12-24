@@ -36,10 +36,18 @@ class local_mods
     // For example, you might want to add Google Analytics code here
     public static function extra_headers()
     {
+        global $const;
         ?>
-        <!-- Google tag (gtag.js) -->
-        <script async src="https://www.googletagmanager.com/gtag/js?id=G-R9CNF8VFRT"></script>
-        <script>
+        <!-- Ask the user whether they agree to cookies -->
+        <script type="text/javascript">
+            window.server = "<?php echo $const->server; ?>";
+        </script>
+        <script type="text/javascript" src="<?php echo $const->server; ?>consent/consent.js"></script>
+
+        <!-- Google tag (gtag.js). This is only run if the user agrees to cookies. See <consent/consent.js> -->
+        <script type="text/plain" class="needs-consent"
+                src="https://www.googletagmanager.com/gtag/js?id=G-R9CNF8VFRT"></script>
+        <script type="text/plain" class="needs-consent">
             window.dataLayer = window.dataLayer || [];
 
             function gtag() {
@@ -58,7 +66,8 @@ class local_mods
         ?>
         <div>
             <div class="tallright2">
-                <script async src="//pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
+                <script type="text/plain" class="needs-consent"
+                        src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
                 <!-- jsplot.dcford.org.uk -->
                 <ins class="adsbygoogle"
                      style="display:block"
@@ -66,7 +75,7 @@ class local_mods
                      data-ad-slot="9542057108"
                      data-ad-format="auto"
                      data-full-width-responsive="true"></ins>
-                <script>
+                <script type="text/plain" class="needs-consent">
                     (adsbygoogle = window.adsbygoogle || []).push({});
                 </script>
             </div>
@@ -79,7 +88,8 @@ class local_mods
         ?>
         <div>
             <div class="tallright1 centerblock">
-                <script async src="//pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
+                <script type="text/plain" class="needs-consent"
+                        src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
                 <!-- jsplot.dcford.org.uk -->
                 <ins class="adsbygoogle"
                      style="display:block"
@@ -87,7 +97,7 @@ class local_mods
                      data-ad-slot="9542057108"
                      data-ad-format="auto"
                      data-full-width-responsive="true"></ins>
-                <script>
+                <script type="text/plain" class="needs-consent">
                     (adsbygoogle = window.adsbygoogle || []).push({});
                 </script>
             </div>

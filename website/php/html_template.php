@@ -115,14 +115,13 @@ __HTML__;
             </title>
 
             <script src="<?php echo $server; ?>vendor/jquery/dist/jquery.min.js" type="text/javascript"></script>
-            <script src="<?php echo $server; ?>vendor/tether/dist/js/tether.min.js"></script>
 
             <link rel="stylesheet" href="<?php echo $server; ?>vendor/bootstrap/dist/css/bootstrap.min.css">
-            <script src="<?php echo $server; ?>vendor/bootstrap/dist/js/bootstrap.min.js"></script>
+            <script src="<?php echo $server; ?>vendor/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
 
             <script src="<?php echo $server; ?>vendor/jquery-ui/jquery-ui.min.js" type="text/javascript"></script>
             <link rel="stylesheet" type="text/css"
-                  href="<?php echo $server; ?>vendor/jquery-ui/themes/base/jquery-ui.min.css"/>
+                  href="<?php echo $server; ?>vendor/jquery-ui-themes/themes/base/jquery-ui.min.css"/>
 
             <script src="<?php echo $server; ?>vendor/jquery-csv/src/jquery.csv.min.js"></script>
 
@@ -156,19 +155,19 @@ __HTML__;
             <div id="bannerfull"></div>
         </div>
 
-        <nav id="navbar-header" class="navbar navbar-dark bg-inverse navbar-fixed-top">
+        <nav id="navbar-header" class="navbar navbar-expand-md navbar-dark bg-dark fixed-top">
             <div class="container-fluid">
-                <button class="navbar-toggler hidden-md-up" type="button"
+                <button class="navbar-toggler" type="button" aria-label="Menu"
                         data-toggle="collapse" data-target="#collapsing-navbar">
                     <i class="fa fa-bars" aria-hidden="true"></i>
                 </button>
-                <div class="collapse in" id="collapsing-navbar">
+                <div class="collapse navbar-collapse" id="collapsing-navbar">
 
                     <a class="navbar-brand" style="padding-right:25px;" href="<?php echo $server; ?>">
                         <i class="fa fa-home" aria-hidden="true"></i>
                     </a>
 
-                    <ul class="nav navbar-nav">
+                    <ul class="navbar-nav">
                         <li class="nav-item <?php if ($pageInfo["activeTab"] == "home") echo "active "; ?>">
                             <a class="nav-link" href="<?php echo $server; ?>">
                                 JSPlot
@@ -203,21 +202,6 @@ __HTML__;
                 </div>
             </div>
         </nav>
-        <script type="application/javascript">
-            if ($(window).width() < 768) $("#collapsing-navbar").collapse("hide");
-
-            $(function () {
-                setInterval(function () {
-                    if ($(window).width() > 768) {
-                        if (!window.is_large) $("#collapsing-navbar").collapse("show");
-                        window.is_large = true;
-                    } else {
-                        window.is_large = false;
-
-                    }
-                }, 500);
-            });
-        </script>
 
         <div class="bannerfade"></div>
 
@@ -282,6 +266,8 @@ __HTML__;
                         <p class="copyright">
                             For more information about JSPlot,
                             <a href="<?php echo $const->server; ?>about.php">click here</a>.<br/>
+                            Our privacy policy is
+                            <a href="<?php echo $const->server; ?>about_privacy.php" rel="nofollow">here</a>.<br/>
                             Website designed by Dominic Ford.<br/>
                         </p>
 

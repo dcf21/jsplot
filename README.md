@@ -4,8 +4,8 @@ JSPlot is an open-source Javascript graph-plotting and vector-graphics library, 
 in websites.
 
 The full source code is available in this GitHub repository, in the `src` directory.
-A [gallery of example plots](https://jsplot.dcford.org.uk/demos.php), together
-with [API documentation](https://jsplot.dcford.org.uk/documentation.php) is available on
+A [gallery of example plots](https://jsplot.dcford.org.uk/demos/demos.php), together
+with [API documentation](https://jsplot.dcford.org.uk/doc/documentation.php) is available on
 the [JSPlot website](https://jsplot.dcford.org.uk/). A minified version of the source code is available
 here: https://jsplot.dcford.org.uk/js/jsplot.min.js
 

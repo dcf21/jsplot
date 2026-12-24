@@ -5,19 +5,19 @@
     "Dominic Ford <dcf21-git@dcford.org.uk>"
   ],
   "license": "MIT",
-  "homepage": "https://in-the-sky.org",
+  "homepage": "https://jsplot.dcford.org.uk",
   "ignore": [
     "**/.*",
     "node_modules",
     "bower_components",
-    "demo/vendor"
+    "website/vendor"
   ],
   "dependencies": {
-    "bootstrap": "4.0.0-alpha.2",
-    "jquery": "~1.11.3",
-    "jquery-ui": "~1.11.4",
+    "bootstrap": "^4.6.2",
+    "jquery": "^3.7.1",
+    "jquery-ui": "https://jqueryui.com/resources/download/jquery-ui-1.14.2.zip",
+    "jquery-ui-themes": "https://jqueryui.com/resources/download/jquery-ui-themes-1.14.2.zip",
     "font-awesome": "fontawesome#^4.6.1",
-    "tether": "^1.4.1",
     "jquery-csv": "^1.0.21"
   }
 }

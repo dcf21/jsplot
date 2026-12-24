@@ -101,6 +101,14 @@ $pageTemplate->header($pageInfo);
         </tr>
         <tr>
             <td>
+                <a href="demo_hover_text.php">Hover tooltips demo</a>
+            </td>
+            <td>
+                A chart of stars whose points display tooltips, and act as links to other pages
+            </td>
+        </tr>
+        <tr>
+            <td>
                 <a href="demo_linked_axes.php">Linked axes demo</a>
             </td>
             <td>

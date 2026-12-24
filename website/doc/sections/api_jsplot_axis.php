@@ -209,7 +209,7 @@ function api_jsplot_axis($this_url)
                 canvas &ndash; to vary in lock-step. This is useful, for example, if two graphs are showing different
                 data side-by-side, but need to have the same vertical scale. The first string in the array should be the
                 name of the graph in the array of items in the canvas, and the second should be the name of the axis
-                to link to within that graph. For an example, <a href="demo_linked_axes.php">see here</a>.
+                to link to within that graph. For an example, <a href="<?php echo $const->server; ?>demos/demo_linked_axes.php">see here</a>.
             </td>
         </tr>
         <tr>

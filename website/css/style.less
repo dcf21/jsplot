@@ -65,6 +65,9 @@ table.bordered_slim td { padding: 2px 6px; }
 table.api_ref { font-size: 15px; margin: 25px 0; }
 table.api_ref td:nth-child(2) { max-width: 240px; }
 
+// On narrow screens, wide tables scroll sideways, rather than making the whole page too wide
+@media (max-width: 767px) { table.api_ref { display: block; overflow-x: auto; } }
+
 
 .btn {
     margin: 15px 8px;

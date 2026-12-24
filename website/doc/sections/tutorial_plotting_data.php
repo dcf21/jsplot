@@ -274,6 +274,8 @@ JS); ?>
     <p>
         On touch screens, tapping on a data point displays its text, and double-tapping has the same effect as
         double-clicking.
+        For a longer example, see the
+        <a href="<?php echo $const->server; ?>demos/demo_hover_text.php">hover tooltips demo</a>.
     </p>
 
     <p>

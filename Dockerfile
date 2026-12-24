@@ -1,5 +1,5 @@
 # Use Apache
-FROM php:8.0-apache
+FROM php:8.5-apache
 
 # Install Python 3
 RUN apt-get update
@@ -24,10 +24,12 @@ ADD website website
 # Install demo website dependencies
 ADD bower.json bower.json
 ADD .bowerrc .bowerrc
-RUN bower install
+RUN apt-get install -y git unzip ; apt-get clean
+RUN bower install --allow-root
 
 # Produce distributable version of website
-RUN /code/build/build.py
+# The container only serves http, so do not redirect to https
+RUN /code/build/build.py --no_force_https
 
 # Enable required Apache modules
 RUN ln -s /etc/apache2/mods-available/headers.load /etc/apache2/mods-enabled/

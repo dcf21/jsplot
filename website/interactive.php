@@ -458,16 +458,16 @@ $pageTemplate->header($pageInfo);
 
             /**
              * parse_plain_text_data - Parse plain-text tables of white-space-separated data
-             * @param input_text {string} - Text of table of white-space-separated data
-             * @return {*[[string]]}
+             * @param input_text {string} - Text of table of data, with columns separated by spaces, tabs or commas
+             * @return {Array<Array<string>>} - The contents of each row of the table. Blank lines are ignored.
              */
             function parse_plain_text_data(input_text) {
                 var input_lines = input_text.split(/\n/);
                 var output_data = [];
 
                 $.each(input_lines, function (line_number, line_string) {
-                   var input_columns = line_string.split(/[ ,]+/).filter(Boolean);
-                   output_data.push(input_columns);
+                    var input_columns = line_string.split(/[\s,]+/).filter(Boolean);
+                    if (input_columns.length > 0) output_data.push(input_columns);
                 });
 
                 return output_data;
@@ -475,18 +475,46 @@ $pageTemplate->header($pageInfo);
 
             /**
              * html_setting_hide_when_auto - Show/hide html value setting, depending whether it is set to automatic value
-             * @param settings {Object} - Associative array of current settings
-             * @param element {Object} - jQuery element we are to update
-             * @param setting_name {string} - Name of the setting we are controlling in <settings>
+             * @param element {Object} - jQuery element containing the setting we are to update
+             * @param auto_checkbox {string} - Class of the checkbox which sets this setting to its automatic value
              * @param html_holder {string} - Class of the HTML element holding the <input> tag that we show/hide
              */
-            function html_setting_hide_when_auto(settings, element, setting_name, html_holder) {
-                // Automatically show/hide html value setting, depending whether it is set to automatic value
-                if (settings[setting_name] === null) {
-                    $(html_holder, element).hide();
-                } else {
-                    $(html_holder, element).show();
-                }
+            function html_setting_hide_when_auto(element, auto_checkbox, html_holder) {
+                $(html_holder, element).toggle(!$(auto_checkbox, element).is(":checked"));
+            }
+
+            /**
+             * read_number - Read a number from an HTML <input> element
+             * @param element {Object} - jQuery element containing the <input> element we are to read
+             * @param input {string} - Class of the <input> element
+             * @param fallback {?number} - The value to return if the user has not entered a valid number
+             * @returns {?number}
+             */
+            function read_number(element, input, fallback) {
+                var value = parseFloat($(input, element).val());
+                return isFinite(value) ? value : fallback;
+            }
+
+            /**
+             * read_number_unless_auto - Read a number from an HTML <input> element, unless it is set to automatic value
+             * @param element {Object} - jQuery element containing the <input> element we are to read
+             * @param auto_checkbox {string} - Class of the checkbox which sets this setting to its automatic value
+             * @param input {string} - Class of the <input> element
+             * @returns {?number} - The number, or null if we should use the automatic value
+             */
+            function read_number_unless_auto(element, auto_checkbox, input) {
+                return $(auto_checkbox, element).is(":checked") ? null : read_number(element, input, null);
+            }
+
+            /**
+             * color_to_hex - Convert a color into the format used by HTML color pickers
+             * @param color {{red: number, green: number, blue: number}} - A JSPlot_Color, or a copy loaded from JSON
+             * @returns {string} - Hex color string, e.g. #ff0000
+             */
+            function color_to_hex(color) {
+                return "#" + [color.red, color.green, color.blue].map(function (component) {
+                    return ("0" + Math.round(component * 255).toString(16)).slice(-2);
+                }).join("");
             }
 
             // ---- Functions for manipulating axis settings ---
@@ -503,8 +531,8 @@ $pageTemplate->header($pageInfo);
                     "log": $(".axis_log", element).val() === "1",
                     "dataType": $(".axis_dataType", element).val(),
                     "label": $(".axis_label", element).val(),
-                    "min": $(".axis_min_auto", element).is(":checked") ? null : $(".axis_min_value", element).val(),
-                    "max": $(".axis_max_auto", element).is(":checked") ? null : $(".axis_max_value", element).val(),
+                    "min": read_number_unless_auto(element, ".axis_min_auto", ".axis_min_value"),
+                    "max": read_number_unless_auto(element, ".axis_max_auto", ".axis_max_value"),
                     "rangeReversed": $(".axis_range_reversed", element).val() === "1",
                     "visible": $(".axis_visible", element).val() === "1"
                 };
@@ -522,8 +550,8 @@ $pageTemplate->header($pageInfo);
                 target.configure(axis_settings);
 
                 // Automatically show/hide axis range settings, depending whether they are set to autoscale
-                html_setting_hide_when_auto(axis_settings, element, "min", ".axis_min_value_holder");
-                html_setting_hide_when_auto(axis_settings, element, "max", ".axis_max_value_holder");
+                html_setting_hide_when_auto(element, ".axis_min_auto", ".axis_min_value_holder");
+                html_setting_hide_when_auto(element, ".axis_max_auto", ".axis_max_value_holder");
             }
 
             // Function to propagate axis settings from JSPlot_Axis object to HTML
@@ -558,23 +586,23 @@ $pageTemplate->header($pageInfo);
             function graph_settings_extract(element) {
                 // Read settings out of HTML form
                 return {
-                    "width": $(".width_auto", element).is(":checked") ? null : $(".width_value", element).val(),
-                    "aspect": $(".aspect_auto", element).is(":checked") ? null : $(".aspect_value", element).val(),
+                    "width": read_number_unless_auto(element, ".width_auto", ".width_value"),
+                    "aspect": read_number_unless_auto(element, ".aspect_auto", ".aspect_value"),
                     "title": $(".plot_title", element).val(),
-                    "titleOffset": [$(".title_offset_x", element).val(), $(".title_offset_y", element).val()],
+                    "titleOffset": [read_number(element, ".title_offset_x", 0), read_number(element, ".title_offset_y", 0)],
                     "threeDimensional": $(".three_dim", element).val() === "1",
                     "key": $(".show_key", element).val() === "1",
                     "keyPosition": $(".key_pos", element).val(),
-                    "keyColumns": $(".key_cols_auto", element).is(":checked") ? null : $(".key_cols_value", element).val(),
-                    "keyOffset": [$(".key_offset_x", element).val(), $(".key_offset_y", element).val()],
+                    "keyColumns": read_number_unless_auto(element, ".key_cols_auto", ".key_cols_value"),
+                    "keyOffset": [read_number(element, ".key_offset_x", 0), read_number(element, ".key_offset_y", 0)],
                     "gridAxes": ($(".show_grid", element).val() === "1") ? ['x1', 'y1', 'z1'] : [],
-                    "boxFrom": $(".box_from", element).val(),
-                    "boxWidth": $(".box_width_auto", element).is(":checked") ? null : $(".box_width_value", element).val(),
+                    "boxFrom": read_number(element, ".box_from", 0),
+                    "boxWidth": read_number_unless_auto(element, ".box_width_auto", ".box_width_value"),
                     "clip": $(".clip", element).val() === "1",
-                    "fontSize": $(".font_size", element).val(),
-                    "viewAngleXY": $(".view_angle_xy", element).val(),
-                    "viewAngleYZ": $(".view_angle_yz", element).val(),
-                    "aspectZ": $(".aspect_z", element).val(),
+                    "fontSize": read_number(element, ".font_size", 1),
+                    "viewAngleXY": read_number(element, ".view_angle_xy", 60),
+                    "viewAngleYZ": read_number(element, ".view_angle_yz", 30),
+                    "aspectZ": read_number(element, ".aspect_z", 1),
                     "axesColor": colorFromHtmlString($(".axes_color", element).val()),
                     "gridMajorColor": colorFromHtmlString($(".grid_maj_color", element).val()),
                     "gridMinorColor": colorFromHtmlString($(".grid_min_color", element).val()),
@@ -594,10 +622,10 @@ $pageTemplate->header($pageInfo);
                 target.configure(graph_settings);
 
                 // Automatically show/hide axis range settings, depending whether they are set to autoscale
-                html_setting_hide_when_auto(graph_settings, element, "width", ".width_value_holder");
-                html_setting_hide_when_auto(graph_settings, element, "aspect", ".aspect_value_holder");
-                html_setting_hide_when_auto(graph_settings, element, "keyColumns", ".key_cols_value_holder");
-                html_setting_hide_when_auto(graph_settings, element, "boxWidth", ".box_width_value_holder");
+                html_setting_hide_when_auto(element, ".width_auto", ".width_value_holder");
+                html_setting_hide_when_auto(element, ".aspect_auto", ".aspect_value_holder");
+                html_setting_hide_when_auto(element, ".key_cols_auto", ".key_cols_value_holder");
+                html_setting_hide_when_auto(element, ".box_width_auto", ".box_width_value_holder");
 
                 // Reparse data
                 dataset_settings_commit(dataset_settings_holder, graph);
@@ -613,11 +641,13 @@ $pageTemplate->header($pageInfo);
             function graph_settings_import_from_json(element, json_input, target) {
                 $(".width_auto", element).prop('checked', json_input.width === null);
                 $(".width_value", element).val(json_input.width);
-                $(".title", element).val(json_input.title);
+                $(".aspect_auto", element).prop('checked', json_input.aspect === null);
+                $(".aspect_value", element).val(json_input.aspect);
+                $(".plot_title", element).val(json_input.title);
                 $(".title_offset_x", element).val(json_input.titleOffset[0]);
                 $(".title_offset_y", element).val(json_input.titleOffset[1]);
                 $(".three_dim", element).val(json_input.threeDimensional ? "1" : "0");
-                $(".key", element).val(json_input.key ? "1" : "0");
+                $(".show_key", element).val(json_input.key ? "1" : "0");
                 $(".key_pos", element).val(json_input.keyPosition);
                 $(".key_cols_auto", element).prop('checked', json_input.keyColumns === null);
                 $(".key_cols_value", element).val(json_input.keyColumns);
@@ -632,10 +662,10 @@ $pageTemplate->header($pageInfo);
                 $(".view_angle_xy", element).val(json_input.viewAngleXY);
                 $(".view_angle_yz", element).val(json_input.viewAngleYZ);
                 $(".aspect_z", element).val(json_input.aspectZ);
-                $(".axes_color", element).val(json_input.axesColor.toHTML());
-                $(".grid_maj_color", element).val(json_input.gridMajorColor.toHTML());
-                $(".grid_min_color", element).val(json_input.gridMinorColor.toHTML());
-                $(".text_color", element).val(json_input.textColor.toHTML());
+                $(".axes_color", element).val(color_to_hex(json_input.axesColor));
+                $(".grid_maj_color", element).val(color_to_hex(json_input.gridMajorColor));
+                $(".grid_min_color", element).val(color_to_hex(json_input.gridMinorColor));
+                $(".text_color", element).val(color_to_hex(json_input.textColor));
 
                 graph_settings_commit(element, target);
             }
@@ -657,6 +687,7 @@ $pageTemplate->header($pageInfo);
                 });
                 $(".btn-remove", element).click(function () {
                     element.remove();
+                    dataset_settings_commit(dataset_settings_holder, graph);
                     update_display();
                 });
             }
@@ -665,27 +696,27 @@ $pageTemplate->header($pageInfo);
             /**
              * dataset_settings_extract - Extract dataset settings from HTML elements
              * @param element {Object} - jQuery element we are to read data from
+             * @returns {Array<Object>} - The settings for each dataset
              */
             function dataset_settings_extract(element) {
                 // Read settings out of HTML form, looping over divs
                 var datasets = [];
                 $(".dataset_item", element).each(function (index, item) {
                     var new_item = {
-                        "element": item,
                         "title": $(".dataset_title", item).val(),
                         "plot_style": $(".dataset_style", item).val(),
                         "color": $(".dataset_color_auto", item).is(":checked") ? null : $(".dataset_color", item).val(),
                         "fill_color": $(".dataset_fill_color", item).val(),
-                        "line_width": $(".dataset_line_width", item).val(),
-                        "point_size": $(".dataset_point_size", item).val(),
-                        "data_format": $(".dataset_format", element).val(),
-                        "raw_data": $(".dataset_data", element).val()
+                        "line_width": read_number(item, ".dataset_line_width", 2),
+                        "point_size": read_number(item, ".dataset_point_size", 2),
+                        "data_format": $(".dataset_format", item).val(),
+                        "raw_data": $(".dataset_data", item).val()
                     };
 
                     // Read list of column numbers in which data is stored
                     for (var j = 1; j < 16; j++) {
                         var input_name = "column_" + j;
-                        var el = $("." + input_name, element);
+                        var el = $("." + input_name, item);
                         new_item[input_name] = (el.length > 0) ? el.val() : null;
                     }
 
@@ -721,8 +752,8 @@ $pageTemplate->header($pageInfo);
                     $.each(column_list, function (j_index, column_title) {
                         var input_name = "column_" + (j_index + 1);
                         var column_num = j_index + 1;
-                        if (item[input_name] !== null) column_num = item[input_name];
-                        data_columns.push(toInt(column_num));
+                        if (item[input_name]) column_num = toInt(item[input_name]);
+                        data_columns.push(column_num);
                     });
 
                     // Parse the user-supplied table of data
@@ -733,16 +764,20 @@ $pageTemplate->header($pageInfo);
                         try {
                             if (data_format === 2) {
                                 // Input is in JSON format
-                                raw_data_table = JSON.parse(item.raw_data)
+                                raw_data_table = JSON.parse(item.raw_data);
+                                if (!Array.isArray(raw_data_table) || !raw_data_table.every(Array.isArray)) {
+                                    raw_data_table = [];
+                                    throw new Error("JSON data should be an array of rows, each of which is an array");
+                                }
                             } else if (data_format === 1) {
                                 // Input is in CSV format
-                                raw_data_table = $.csv.toArrays(item.raw_data)
+                                raw_data_table = $.csv.toArrays(item.raw_data);
                             } else {
                                 // Input is in plain text format
                                 raw_data_table = parse_plain_text_data(item.raw_data);
                             }
                         } catch (e) {
-                            alert(e.message)
+                            alert(e.message);
                         }
                     }
 
@@ -780,8 +815,8 @@ $pageTemplate->header($pageInfo);
                 dataset_recreate_column_selection_ui(element, dataset_settings);
 
                 // Automatically show/hide color setting, depending whether it is set to automatic
-                $.each(dataset_settings, function (index, item) {
-                    html_setting_hide_when_auto(item, item.element, "color", ".dataset_color_value_holder");
+                $(".dataset_item", element).each(function (index, item) {
+                    html_setting_hide_when_auto(item, ".dataset_color_auto", ".dataset_color_value_holder");
                 });
             }
 
@@ -794,6 +829,8 @@ $pageTemplate->header($pageInfo);
             function dataset_recreate_column_selection_ui(element, dataset_settings) {
                 // Loop over each dataset in turn
                 $.each(dataset_settings, function (index, item) {
+                    var holder = $(".dataset_item", element).eq(index);
+
                     // Look up what plot style is being used
                     var plot_style = item["plot_style"];
                     var graph_is_3d = ($(".three_dim").val() === "1");
@@ -814,7 +851,7 @@ $pageTemplate->header($pageInfo);
                     $.each(column_list, function (j_index, column_title) {
                         var input_name = "column_" + (j_index + 1);
                         var column_num = j_index + 1;
-                        if (item[input_name] !== null) column_num = item[input_name];
+                        if (item[input_name]) column_num = toInt(item[input_name]);
                         html += "<td>";
                         html += "<input type='number' min='1' max='200' step='1' ";
                         html += " title='Column of data table to read " + column_title + " from' ";
@@ -826,10 +863,10 @@ $pageTemplate->header($pageInfo);
                     html += "</tr></tbody></table>";
 
                     // Render HTML
-                    $(".dataset_data_columns", element).html(html);
+                    $(".dataset_data_columns", holder).html(html);
 
                     // Trigger to update graph when settings changed
-                    $(".dataset_data_columns input", element).change(function () {
+                    $(".dataset_data_columns input", holder).change(function () {
                         dataset_settings_commit(dataset_settings_holder, graph);
                         update_display();
                     });
@@ -862,6 +899,9 @@ $pageTemplate->header($pageInfo);
                     $(".dataset_data", holder).val(item.raw_data);
                 });
 
+                // Create the column selection panels, filled in with the column numbers from the JSON structure. Then read
+                // the settings back, now that they are complete.
+                dataset_recreate_column_selection_ui(element, json_input);
                 dataset_settings_commit(element, target);
             }
 
@@ -899,7 +939,8 @@ $pageTemplate->header($pageInfo);
                     return;
                 }
 
-                // Read the contents of the uploaded file. A callback is triggered once it has been read
+                // Read the contents of the uploaded file, and then clear the file input so that the user can load the same
+                // file again. A callback is triggered once it has been read
                 var reader = new FileReader();
                 reader.onload = function () {
                     var obj;
@@ -913,29 +954,37 @@ $pageTemplate->header($pageInfo);
                     }
 
                     // Validate that the uploaded file is in the correct format.
-                    if ((typeof (obj) !== 'object') || (!obj.hasOwnProperty('jsplot'))) {
+                    var sections = ["graph", "data", "axis_x1", "axis_x2", "axis_y1", "axis_y2", "axis_z1", "axis_z2"];
+                    if ((obj === null) || !obj.jsplot || !sections.every(function (section) {
+                        return obj[section] && (typeof (obj[section]) === 'object');
+                    })) {
                         alert("This file is not in the correct format, and cannot be loaded");
                         return;
                     }
 
                     // Import settings from JSON
-                    axis_settings_import_from_json($("#axis_x1"), obj.axis_x1, graph.axes["x1"]);
-                    axis_settings_import_from_json($("#axis_x2"), obj.axis_x2, graph.axes["x2"]);
-                    axis_settings_import_from_json($("#axis_y1"), obj.axis_y1, graph.axes["y1"]);
-                    axis_settings_import_from_json($("#axis_y2"), obj.axis_y2, graph.axes["y2"]);
-                    axis_settings_import_from_json($("#axis_z1"), obj.axis_z1, graph.axes["z1"]);
-                    axis_settings_import_from_json($("#axis_z2"), obj.axis_z2, graph.axes["z2"]);
+                    try {
+                        axis_settings_import_from_json($("#axis_x1"), obj.axis_x1, graph.axes["x1"]);
+                        axis_settings_import_from_json($("#axis_x2"), obj.axis_x2, graph.axes["x2"]);
+                        axis_settings_import_from_json($("#axis_y1"), obj.axis_y1, graph.axes["y1"]);
+                        axis_settings_import_from_json($("#axis_y2"), obj.axis_y2, graph.axes["y2"]);
+                        axis_settings_import_from_json($("#axis_z1"), obj.axis_z1, graph.axes["z1"]);
+                        axis_settings_import_from_json($("#axis_z2"), obj.axis_z2, graph.axes["z2"]);
 
-                    graph_settings_import_from_json(graph_settings_holder, obj.graph, graph);
+                        graph_settings_import_from_json(graph_settings_holder, obj.graph, graph);
 
-                    dataset_settings_import_from_json(dataset_settings_holder, obj.data, graph);
+                        dataset_settings_import_from_json(dataset_settings_holder, obj.data, graph);
+                    } catch (e) {
+                        alert("Some of the settings in this file could not be loaded");
+                    }
 
                     // Update graph display
                     update_display();
                 };
 
                 // Trigger reading of JSON
-                reader.readAsText($(".load_file")[0].files[0]);
+                reader.readAsText(file_el.files[0]);
+                file_el.value = "";
             }
 
             // ----- Wire up all controls -----
@@ -957,7 +1006,11 @@ $pageTemplate->header($pageInfo);
             });
 
             // Wire up button to add a new dataset
-            $(".btn-add-dataset").click(dataset_settings_add_new);
+            $(".btn-add-dataset").click(function () {
+                dataset_settings_add_new();
+                dataset_settings_commit(dataset_settings_holder, graph);
+                update_display();
+            });
 
             // Wire up load/save buttons
             $(".btn-save-settings").click(save_settings);

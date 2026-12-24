@@ -411,7 +411,7 @@ GraphicsSVG.prototype._unsetClip = function () {
  * @param h_align {number} - Options are -1 (left align), 0 (center), 1 (right align)
  * @param v_align {number} - Options are -1 (top align), 0 (middle align), 1 (bottom align)
  * @param filled {boolean} - Should text by filled or stroked in outline?
- * @param text {string} - The text to write
+ * @param text {string} - The text to write. This is plain text, not XML.
  * @param mustnt_collide {boolean} - If true, do not render this text if it overlaps with any previous text
  * @param add_to_collision_map {boolean} - If true, add this text item to the collision map used when rendering
  * future text
@@ -482,8 +482,8 @@ GraphicsSVG.prototype._text = function (x, y, h_align, v_align, filled, text, mu
     if (filled) element += 'stroke="none" fill="' + this._fill_style + '" ';
     else element += 'fill="none" stroke="' + this._stroke_style + '" stroke-width="' + this._line_width + '" ';
 
-    // Close text element, after putting text inside it
-    element += '>' + text + '</text>';
+    // Close text element, after putting text inside it. Any special characters in the text need escaping.
+    element += '>' + textToHtml(text) + '</text>';
 
     // Add text element to XML tree
     var l = this._contextStack.length - 1;

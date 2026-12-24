@@ -342,16 +342,16 @@ JSPlot_Canvas.prototype.renderToCanvas = function (target_element) {
             target_element.html(html);
 
             // Wire up buttons to export images
-            $(".jsplot_export_png").click(function () {
+            $(".jsplot_export_png", target_element).click(function () {
                 self.renderToPNG();
             });
 
-            $(".jsplot_export_svg").click(function () {
+            $(".jsplot_export_svg", target_element).click(function () {
                 var doc = self.renderToSVG();
                 saveBlob("plot.svg", doc);
             });
 
-            $(".jsplot_export_csv").click(function () {
+            $(".jsplot_export_csv", target_element).click(function () {
                 var doc = self.renderToCSV();
                 saveBlob("plot_data.csv", doc);
             });
