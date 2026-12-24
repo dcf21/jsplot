@@ -781,9 +781,11 @@ JSPlot_Axis.prototype.interactive_scroll = function (page, offset, force) {
  * interactive_zoom - Apply interactive zoom event to this axis, for example when the user uses the mouse wheel to zoom.
  * @param page {JSPlot_Canvas} - The canvas page which triggered this zoom event
  * @param delta {number} - The numerical amount by which the canvas was zoomed
+ * @param fraction {number} - The point along the axis to zoom around, as a fraction of the axis's length. This point
+ * doesn't move.
  * @return {boolean} - Flag indicating whether this axis responded to event
  */
-JSPlot_Axis.prototype.interactive_zoom = function (page, delta) {
+JSPlot_Axis.prototype.interactive_zoom = function (page, delta, fraction) {
     /** @type {number} */
     var zoom_factor = 0.9;
     /** @type {number} */
@@ -794,10 +796,16 @@ JSPlot_Axis.prototype.interactive_zoom = function (page, delta) {
 
     // Apply zoom
     if (this.zoomEnabled && (this.scrollSpan !== null)) {
+        /** @type {number} */
+        var span_before_zoom = this.scrollSpan;
+
+        // If the axis runs backwards, measure from its other end. Don't zoom around points beyond the ends of the axis.
+        if (this.rangeReversed) fraction = 1 - fraction;
+        fraction = Math.min(1, Math.max(0, fraction));
+
         if (delta > 0) {
             // Zoom in
             this.scrollSpan *= zoom_factor;
-            this.interactive_scroll(page, -(1 - zoom_factor) / 2, true);
         } else {
             // Zoom out
             this.scrollSpan /= zoom_factor;
@@ -815,13 +823,17 @@ JSPlot_Axis.prototype.interactive_zoom = function (page, delta) {
 
                 }
             }
-
-            // Update axis range
-            this.interactive_scroll(page, (1 - zoom_factor) / 2, true);
         }
 
-        // Refresh display
-        page.needs_refresh = true;
+        // Move the start of the axis, so that the point we are zooming around doesn't move
+        if (!this.workspace.logFinal) {
+            this.min += fraction * (span_before_zoom - this.scrollSpan);
+        } else {
+            this.min *= Math.pow(span_before_zoom / this.scrollSpan, fraction);
+        }
+
+        // Update axis range, and refresh display
+        this.interactive_scroll(page, 0, true);
     }
 
     return (this.zoomEnabled && (this.scrollSpan !== scroll_span_old));

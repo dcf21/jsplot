@@ -161,8 +161,9 @@ JSPlot_Circle.prototype.interactive_scroll = function (x_offset, y_offset) {
  * interactive_zoom - Apply interactive zoom event to this item, for example when the user uses the mouse wheel to
  * zoom.
  * @param delta {number} - The numerical amount by which the canvas was zoomed
+ * @param position {?Array<number>} - The [x, y] position to zoom around, or null to zoom around the centre of the item
  * @return {boolean} - Flag indicating whether this canvas item responded to event
  */
-JSPlot_Circle.prototype.interactive_zoom = function (delta) {
+JSPlot_Circle.prototype.interactive_zoom = function (delta, position) {
     return false;
 };

@@ -89,8 +89,6 @@ function JSPlot_Canvas(initialItemList, settings) {
     // Interactivity state
     this.interactive_holder_element = null;
     this.interactive_canvas_element = null;
-    this.is_pinching = false;
-    this.pinch_distance = 0;
     this.mousedown = false;
     this.pos_start = [0, 0];
     this.pos_latest = [0, 0];
@@ -381,57 +379,32 @@ JSPlot_Canvas.prototype.renderToCanvas = function (target_element) {
             });
 
             // Bind mouse scroll-wheel events
-            var wheelEvt = "onwheel" in document.createElement("div") ? "wheel" :  // Modern browsers support "wheel"
-                document.onmousewheel !== undefined ? "mousewheel" :  // Webkit and IE support at least "mousewheel"
-                    "DOMMouseScroll";  // let's assume that remaining browsers are older Firefox
-            fore.bind(wheelEvt, function (e) {
-                self.displayWheel(e.originalEvent);
-            });
+            bindWheelZoom(fore, function (e, delta) {
+                return self.displayWheel(null, delta);
+            }, true);
 
             // Bind touch events
-            fore.on({
-                "touchstart": function (e) {
-                    e.preventDefault();
-                    var oe = e.originalEvent;
-                    if (oe.touches.length === 1) {
-                        self.is_pinching = false;
-                        self.mouseDown(oe.touches[0]);
-                    } else if (oe.touches.length === 2) {
-                        self.is_pinching = true;
-                        self.has_dragged = true; // This gesture isn't a tap
-                        self.hoverClear();
-                        self.pinch_distance = self.hypot(oe.touches[0].pageX - oe.touches[1].pageX, oe.touches[0].pageY - oe.touches[1].pageY);
-                    }
+            bindTouchGestures(fore, {
+                "press": function (e) {
+                    self.mouseDown(e);
                 },
-                "touchend": function (e) {
-                    e.preventDefault();
-                    if (!self.is_pinching) {
-                        self.mouseUp(0);
-                        self.touchTap();
-                    }
-                    self.is_pinching = false;
+                "drag": function (e) {
+                    self.mouseDrag(e);
+                },
+                "release": function () {
+                    self.mouseUp(0);
+                },
+                "cancel": function () {
                     self.mousedown = false;
+                    self.hoverClear();
                 },
-                "touchmove": function (e) {
-                    e.preventDefault();
-                    var oe = e.originalEvent;
-                    if (!self.is_pinching) {
-                        self.mouseDrag(oe.touches[0]);
-                    } else {
-                        var newpinch_distance = self.hypot(oe.touches[0].pageX - oe.touches[1].pageX, oe.touches[0].pageY - oe.touches[1].pageY);
-                        if (Math.abs(newpinch_distance - self.pinch_distance) > 25) {
-                            self.displayWheel(oe.touches[0], self.pinch_distance - newpinch_distance);
-                            self.pinch_distance = newpinch_distance;
-                        }
-                    }
+                "zoom": function (e, delta) {
+                    self.displayWheel(e, delta);
                 },
-                "touchcancel": function (e) {
-                    e.preventDefault();
-                    if (!self.is_pinching) self.mouseUp(0);
-                    self.is_pinching = false;
-                    self.mousedown = false;
+                "tap": function () {
+                    self.touchTap();
                 }
-            });
+            }, 25);
 
             // Re-render if the page changes size
             $(window).resize(function () {
@@ -772,39 +745,22 @@ JSPlot_Canvas.prototype.touchTap = function () {
 
 /**
  * displayWheel - Handle a mouse scroll-wheel or pinch event, by zooming the items on the canvas
- * @param evt {WheelEvent|Touch} - The event which triggered the zoom
- * @param [explicit_delta] {number} - The amount to zoom by, used for pinch gestures. If omitted, it is read from the
- * scroll-wheel event. Negative values zoom in, and positive values zoom out.
+ * @param evt {?{pageX: number, pageY: number}} - The point to zoom around, or null to zoom around the centre of each item
+ * @param delta {number} - The direction to zoom in. Negative values zoom in, and positive values zoom out.
+ * @returns {boolean} - Flag indicating whether any items responded to the event
  */
-JSPlot_Canvas.prototype.displayWheel = function (evt, explicit_delta) {
-
-    // Throttle events so that zooming isn't uncontrollably fast
-    var time_now = Date.now();
-    if ((typeof this._lastZoomEventTime !== 'undefined') && (time_now < this._lastZoomEventTime + 120)) {
-        // Prevent default event handler
-        if (evt.preventDefault) evt.preventDefault();
-        evt.returnValue = false;
-        return;
+JSPlot_Canvas.prototype.displayWheel = function (evt, delta) {
+    // Convert the point to zoom around into the coordinate system used by the items on the canvas
+    var position = null;
+    if (evt !== null) {
+        var p = getCursorPos(evt, this.interactive_canvas_element);
+        position = [p[0] - this.hover_offset[0], p[1] - this.hover_offset[1]];
     }
 
-    // Work out which direction zoom is moving in
-    var delta;
-    if (typeof explicit_delta !== 'undefined') {
-        delta = explicit_delta;
-    } else {
-        delta = evt.deltaY || evt.wheelDelta;
-    }
-
-    // Pass scroll event to all graphs
+    // Pass zoom event to all graphs
     var event_handled = false;
     $.each(this.itemList, function (index, item) {
-        event_handled |= item.interactive_zoom(delta < 0);
+        if (item.interactive_zoom(delta < 0, position)) event_handled = true;
     });
-
-    if (event_handled) {
-        // Prevent default event handler
-        if (evt.preventDefault) evt.preventDefault();
-        evt.returnValue = false;
-        this._lastZoomEventTime = time_now;
-    }
+    return event_handled;
 };

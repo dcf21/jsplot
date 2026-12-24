@@ -1091,16 +1091,26 @@ JSPlot_Graph.prototype.interactive_scroll = function (x_offset, y_offset) {
  * interactive_zoom - Apply interactive zoom event to this graph, for example when the user uses the mouse wheel to
  * zoom.
  * @param delta {number} - The numerical amount by which the canvas was zoomed
+ * @param position {?Array<number>} - The [x, y] position to zoom around, or null to zoom around the centre of the item
  * @return {boolean} - Flag indicating whether this canvas item responded to event
  */
-JSPlot_Graph.prototype.interactive_zoom = function (delta) {
+JSPlot_Graph.prototype.interactive_zoom = function (delta, position) {
     /** @type JSPlot_Graph */
     var self = this;
+
+    // Work out how far along the horizontal and vertical axes we are zooming around. By default, zoom around their centres.
+    /** @type {Object<string, number>} */
+    var fractions = {'x': 0.5, 'y': 0.5, 'z': 0.5};
+    if ((position !== null) && !this.threeDimensional) {
+        var width = this.workspace.width_pixels;
+        fractions['x'] = (position[0] - this.origin[0]) / width;
+        fractions['y'] = (position[1] - this.origin[1]) / (width * this.workspace.aspect);
+    }
 
     // Pass zoom event to all axes
     var handled = false;
     $.each(this.axes, function (axis_name, axis) {
-        handled |= axis.interactive_zoom(self.page, delta);
+        if (axis.interactive_zoom(self.page, delta, fractions[axis_name.substring(0, 1)])) handled = true;
     });
 
     return handled;

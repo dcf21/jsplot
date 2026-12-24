@@ -333,7 +333,8 @@ function api_jsplot_axis($this_url)
             <td>Boolean</td>
             <td>
                 Boolean indicating whether this axis should zoom when the user scrolls the scroll-wheel, or uses
-                a pinch gesture on a touchscreen device.
+                a pinch gesture on a touchscreen device. The scroll-wheel zooms around the centre of the axis, while
+                pinch gestures zoom around the point between the user's fingers.
                 Default: <span class="code">false</span>
             </td>
         </tr>
