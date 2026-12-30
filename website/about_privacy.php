@@ -72,10 +72,33 @@ $pageTemplate->header($pageInfo);
             <a href="http://www.aboutads.info/choices/">www.aboutads.info</a>.
         </p>
         <p>
-            We only use cookies for analytics and advertising if you agree to them. You can change your mind at any time by
-            visiting our <a class="cookie-settings" href="#">cookie settings</a>.
+            If you are in the UK, the European Economic Area or Switzerland, then a message from Google will ask whether
+            you agree to the use of cookies for analytics and advertising, and we only use them for these purposes if
+            you do.
+        </p>
+        <p class="cookie-settings" style="display: none;">
+            You can change your mind at any time by visiting our <a href="#">cookie settings</a>.
         </p>
     </div>
+
+    <script type="text/javascript">
+        // Show the link to the cookie settings once Google's consent message has loaded, if it applies in this country
+        window.googlefc = window.googlefc || {};
+        window.googlefc.callbackQueue = window.googlefc.callbackQueue || [];
+        window.googlefc.callbackQueue.push({
+            "CONSENT_API_READY": function () {
+                window.__tcfapi("addEventListener", 0, function (tcdata, success) {
+                    $(".cookie-settings").toggle(Boolean(success && tcdata && tcdata.gdprApplies));
+                });
+            }
+        });
+
+        // Ask for consent again when the user clicks on the link
+        $(".cookie-settings a").click(function (e) {
+            e.preventDefault();
+            window.googlefc.showRevocationMessage();
+        });
+    </script>
 
 <?php
 $pageTemplate->footer($pageInfo);

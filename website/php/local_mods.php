@@ -38,21 +38,31 @@ class local_mods
     {
         global $const;
         ?>
-        <!-- Ask the user whether they agree to cookies -->
-        <script type="text/javascript">
-            window.server = "<?php echo $const->server; ?>";
-        </script>
-        <script type="text/javascript" src="<?php echo $const->server; ?>consent/consent.js"></script>
-
-        <!-- Google tag (gtag.js). This is only run if the user agrees to cookies. See <consent/consent.js> -->
-        <script type="text/plain" class="needs-consent"
-                src="https://www.googletagmanager.com/gtag/js?id=G-R9CNF8VFRT"></script>
-        <script type="text/plain" class="needs-consent">
+        <!-- Google tag (gtag.js) -->
+        <script async src="https://www.googletagmanager.com/gtag/js?id=G-R9CNF8VFRT"></script>
+        <script>
             window.dataLayer = window.dataLayer || [];
 
             function gtag() {
                 dataLayer.push(arguments);
             }
+
+            // In the UK, EEA and Switzerland, don't use cookies unless the user agrees to them in
+            // Google's consent message, which comes with our adverts. Google tells gtag.js what they
+            // choose, so long as consent mode is turned on in our AdSense account, under
+            // <Privacy & messaging>.
+            gtag('consent', 'default', {
+                'ad_storage': 'denied',
+                'ad_user_data': 'denied',
+                'ad_personalization': 'denied',
+                'analytics_storage': 'denied',
+                'region': [
+                    'AT', 'BE', 'BG', 'CH', 'CY', 'CZ', 'DE', 'DK', 'EE', 'ES', 'FI',
+                    'FR', 'GB', 'GR', 'HR', 'HU', 'IE', 'IS', 'IT', 'LI', 'LT', 'LU',
+                    'LV', 'MT', 'NL', 'NO', 'PL', 'PT', 'RO', 'SE', 'SI', 'SK'
+                ],
+                'wait_for_update': 500
+            });
 
             gtag('js', new Date());
 
@@ -66,8 +76,7 @@ class local_mods
         ?>
         <div>
             <div class="tallright2">
-                <script type="text/plain" class="needs-consent"
-                        src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
+                <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
                 <!-- jsplot.dcford.org.uk -->
                 <ins class="adsbygoogle"
                      style="display:block"
@@ -75,7 +84,7 @@ class local_mods
                      data-ad-slot="9542057108"
                      data-ad-format="auto"
                      data-full-width-responsive="true"></ins>
-                <script type="text/plain" class="needs-consent">
+                <script>
                     (adsbygoogle = window.adsbygoogle || []).push({});
                 </script>
             </div>
@@ -88,8 +97,7 @@ class local_mods
         ?>
         <div>
             <div class="tallright1 centerblock">
-                <script type="text/plain" class="needs-consent"
-                        src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
+                <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
                 <!-- jsplot.dcford.org.uk -->
                 <ins class="adsbygoogle"
                      style="display:block"
@@ -97,7 +105,7 @@ class local_mods
                      data-ad-slot="9542057108"
                      data-ad-format="auto"
                      data-full-width-responsive="true"></ins>
-                <script type="text/plain" class="needs-consent">
+                <script>
                     (adsbygoogle = window.adsbygoogle || []).push({});
                 </script>
             </div>
