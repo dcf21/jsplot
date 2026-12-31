@@ -3,7 +3,7 @@
 // demo_linespoints.php
 
 // -------------------------------------------------
-// Copyright 2020-2026 Dominic Ford.
+// Copyright 2020-2027 Dominic Ford.
 
 // This file is part of JSPlot.
 
