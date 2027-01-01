@@ -606,6 +606,14 @@ JSPlot_Graph.prototype.calculateBoundingBox = function () {
     var margin_top = Math.max(20, this.axes['x2'].workspace.max_tick_label_width + 20 + ((this.axes['x2'].label !== null) ? 20 : 0));
     var pt = null;
 
+    // Leave space for long tick labels at the ends of the horizontal axes
+    if (!this.threeDimensional) {
+        var overhang = Math.max(this.axes['x1'].workspace.max_tick_label_overhang,
+            this.axes['x2'].workspace.max_tick_label_overhang);
+        margin_left = Math.max(margin_left, overhang);
+        margin_right = Math.max(margin_right, overhang);
+    }
+
     for (var xap = 0; xap <= 1; xap += 1)
         for (var yap = 0; yap <= 1; yap += 1)
             for (var zap = 0; zap <= 1; zap += 1) {

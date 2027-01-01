@@ -125,7 +125,11 @@ JSPlot_TickingNumericLinear.prototype.process = function () {
                 var axis_min = Math.min(self.axis.workspace.minFinal, self.axis.workspace.maxFinal);
                 var axis_max = Math.max(self.axis.workspace.minFinal, self.axis.workspace.maxFinal);
 
+                // If the user did not choose a first tick, use multiples of the step
                 var ticks_min = tick_list.tickMin;
+                if (ticks_min === null) {
+                    ticks_min = Math.ceil(axis_min / tick_list.tickStep) * tick_list.tickStep;
+                }
                 if (ticks_min < axis_min) {
                     ticks_min += Math.ceil((axis_min - ticks_min) / tick_list.tickStep) * tick_list.tickStep;
                 }

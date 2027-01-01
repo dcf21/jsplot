@@ -222,6 +222,7 @@ JSPlot_Axis.prototype.cleanWorkspace = function () {
     this.workspace.mode0BackPropagated = false;
     this.workspace.tickListFinal = null;
     this.workspace.max_tick_label_width = 0;
+    this.workspace.max_tick_label_overhang = 0;
 
     this.ticking_allocator = null;
 }
@@ -253,6 +254,7 @@ JSPlot_Axis.prototype.allocate_axis_ticks = function () {
     var measuring_context = measuring_canvas.getContext("2d");
     measuring_context.font = "15px Arial,Helvetica,sans-serif";
     this.workspace.max_tick_label_width = 0;
+    this.workspace.max_tick_label_overhang = 0;
 
     // Work out xyz index
     var xyz_index = {'x': 0, 'y': 1, 'z': 2}[this.axis_name.substr(0, 1)];
@@ -274,6 +276,13 @@ JSPlot_Axis.prototype.allocate_axis_ticks = function () {
             var width = Math.abs(text_width * Math.sin(theta_pinpoint)) +
                 Math.abs(text_height * Math.cos(theta_pinpoint));
             self.workspace.max_tick_label_width = Math.max(self.workspace.max_tick_label_width, width);
+
+            // Labels on time axes can be long. If they are centred on their ticks, work out how far a label at the end
+            // of the axis may extend beyond it.
+            if ((self.data_type === 'timestamp') && (self.tickLabelRotation === 0) && self.showLabels) {
+                self.workspace.max_tick_label_overhang = Math.max(self.workspace.max_tick_label_overhang,
+                    text_width / 2 * self.graph.fontSize + 4);
+            }
         }
     });
 };

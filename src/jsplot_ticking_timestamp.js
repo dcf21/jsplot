@@ -169,28 +169,7 @@ JSPlot_TickingTimestamp.prototype.process = function () {
 
             // If a tick scheme has been specified via min, max and step, use that scheme
             if (tick_list.tickStep !== null) {
-                var axis_min = Math.min(self.axis.workspace.minFinal, self.axis.workspace.maxFinal);
-                var axis_max = Math.max(self.axis.workspace.minFinal, self.axis.workspace.maxFinal);
-
-                var ticks_min = tick_list.tickMin;
-                if (ticks_min < axis_min) {
-                    ticks_min += Math.ceil((axis_min - ticks_min) / tick_list.tickStep) * tick_list.tickStep;
-                }
-
-                // Create a maximum of 100 ticks
-                for (var count = 0; count < 100; count++) {
-                    var tick_pos = ticks_min + count * tick_list.tickStep;
-
-                    // Stop if we've exceeded axis range
-                    if (tick_pos > axis_max) {
-                        break;
-                    }
-
-                    // Add tick
-                    self.axis.workspace.tickListFinal[tick_level].push(
-                        [tick_pos, self.date_display(tick_pos, true, true, true, true)]
-                    );
-                }
+                self.fixed_step_ticking(tick_level, tick_list);
 
                 // Finished
                 return;
@@ -291,21 +270,8 @@ JSPlot_TickingTimestamp.prototype.automatic_ticking = function (tick_level) {
                 ]);
             }
 
-            /**
-             * candidate_ticking_scheme[1] - Describe the span of dates shown on the axis, for appending to the axis
-             * label. This is needed because the tick labels in this scheme may omit the year.
-             * @returns {?string}
-             */
-            candidate_ticking_scheme[1] = function () {
-                var year_min = self.date_display(axis_min, true, false, false, false, false);
-                var year_max = self.date_display(axis_max, true, false, false, false, false);
-
-                if (year_max !== year_min) {
-                    return year_min + " – " + year_max;
-                } else {
-                    return year_min;
-                }
-            }
+            // The year is not shown on every tick, so describe the span of dates in the axis label
+            candidate_ticking_scheme[1] = self.describe_span(axis_min, axis_max, false, true);
         } else {
             var interval = tick_scheme['tick_interval'];
             var show_year = (interval > 28 * 86400);
@@ -322,36 +288,8 @@ JSPlot_TickingTimestamp.prototype.automatic_ticking = function (tick_level) {
                 ]);
             }
 
-            /**
-             * candidate_ticking_scheme[1] - Describe the span of dates shown on the axis, for appending to the axis
-             * label. This is needed because the tick labels in this scheme may omit the year or the date.
-             * @returns {?string}
-             */
-            candidate_ticking_scheme[1] = function () {
-                var year_min = self.date_display(axis_min, true, false, false, false, false);
-                var year_max = self.date_display(axis_max, true, false, false, false, false);
-
-                var date_min = self.date_display(axis_min, false, true, true, false, false);
-                var date_max = self.date_display(axis_max, false, true, true, false, false);
-
-                if (!show_date) {
-                    if (year_max !== year_min) {
-                        return date_min + " " + year_min + " – " + date_max + " " + year_max;
-                    } else if (date_max !== date_min) {
-                        return date_min + " – " + date_max + year_max;
-                    } else {
-                        return date_min + year_min;
-                    }
-                } else if (!show_year) {
-                    if (year_max !== year_min) {
-                        return year_min + " – " + year_max;
-                    } else {
-                        return year_min;
-                    }
-                } else {
-                    return null;
-                }
-            }
+            // The tick labels may omit the year or the date, so describe the span of dates in the axis label
+            candidate_ticking_scheme[1] = self.describe_span(axis_min, axis_max, show_year, show_date);
         }
 
         // If we're allocating minor ticks, we need to ensure this scheme overlays the major ticks
@@ -385,16 +323,116 @@ JSPlot_TickingTimestamp.prototype.automatic_ticking = function (tick_level) {
     // Commit the best list of ticks we've found
     this.axis.workspace.tickListFinal[tick_level] = ticking_scheme_best[0];
 
-    // Run callback function of the ticking scheme we accepted, which may append some text to the text label
-    if ((tick_level === 'major') && (ticking_scheme_best[1] !== null)) {
-        var label_suffix = ticking_scheme_best[1]();
-        if (label_suffix !== null) {
-            if ((this.axis.workspace.labelFinal === null) || (this.axis.workspace.labelFinal.length === 0)) {
-                this.axis.workspace.labelFinal = label_suffix;
-            } else {
-                this.axis.workspace.labelFinal += ", within " + label_suffix;
-            }
+    // The ticking scheme we accepted may need some text to be appended to the axis label
+    if (tick_level === 'major') this.append_to_label(ticking_scheme_best[1]);
+};
+
+/**
+ * fixed_step_ticking - Place ticks at a fixed interval which was chosen by the user
+ * @param tick_level {string} - Either 'major' or 'minor'
+ * @param tick_list {JSPlot_AxisTics} - The user's settings for these ticks
+ */
+JSPlot_TickingTimestamp.prototype.fixed_step_ticking = function (tick_level, tick_list) {
+    /** @type {JSPlot_TickingTimestamp} */
+    var self = this;
+    var step = tick_list.tickStep;
+
+    var axis_min = Math.min(this.axis.workspace.minFinal, this.axis.workspace.maxFinal);
+    var axis_max = Math.max(this.axis.workspace.minFinal, this.axis.workspace.maxFinal);
+
+    // Find the first tick on the axis. If the user did not choose a first tick, use multiples of the step.
+    var ticks_min = (tick_list.tickMin === null) ? Math.ceil(axis_min / step) * step : tick_list.tickMin;
+    if (ticks_min < axis_min) {
+        ticks_min += Math.ceil((axis_min - ticks_min) / step) * step;
+    }
+
+    // Create a maximum of 100 ticks
+    var positions = [];
+    for (var count = 0; count < 100; count++) {
+        var tick_pos = ticks_min + count * step;
+
+        // Stop if we've exceeded axis range
+        if (tick_pos > axis_max) break;
+        positions.push(tick_pos);
+    }
+    if (positions.length === 0) return;
+
+    // Work out which parts of the date and time are needed to label these ticks
+    var all_midnight = true, all_month_starts = true, all_year_starts = true, any_seconds = false;
+    $.each(positions, function (index, position) {
+        // Add a millisecond offset, as <date_display> does
+        var date = self.timestamp_to_calendar(position + 1e-3);
+        if (date[5] >= 0.5) any_seconds = true;
+        if ((date[3] !== 0) || (date[4] !== 0) || (date[5] >= 0.5)) all_midnight = false;
+        if ((!all_midnight) || (date[2] !== 1)) all_month_starts = false;
+        if ((!all_month_starts) || (date[1] !== 1)) all_year_starts = false;
+    });
+
+    var show_year = (step > 28 * 86400);
+    var show_date = (all_midnight || (step > 7200));
+    var show_time = ((!all_midnight) && (!show_year));
+
+    // Commit ticks
+    $.each(positions, function (index, position) {
+        var label;
+        if (all_year_starts) {
+            label = self.date_display(position, true, false, false, false, false);
+        } else if (all_month_starts) {
+            var is_january = (self.timestamp_to_calendar(position + 1e-3)[1] === 1);
+            label = self.date_display(position, is_january, true, false, false, false);
+        } else {
+            label = self.date_display(position, show_year, show_date, show_date, show_time, show_time && any_seconds);
         }
+        self.axis.workspace.tickListFinal[tick_level].push([position, label]);
+    });
+
+    // State any parts of the date which the tick labels omit in the axis label
+    if ((tick_level === 'major') && (!all_year_starts)) {
+        this.append_to_label(this.describe_span(axis_min, axis_max, show_year && !all_month_starts, show_date));
+    }
+};
+
+/**
+ * describe_span - Describe those parts of the span of dates covered by an axis which its tick labels do not show
+ * @param axis_min {number} - The unix time at the start of the axis
+ * @param axis_max {number} - The unix time at the end of the axis
+ * @param show_year {boolean} - Do the tick labels show the year?
+ * @param show_date {boolean} - Do the tick labels show the month, or the day and month?
+ * @returns {?string} - The text to append to the axis label, or null if the tick labels show the whole date
+ */
+JSPlot_TickingTimestamp.prototype.describe_span = function (axis_min, axis_max, show_year, show_date) {
+    if (show_year && show_date) return null;
+
+    var year_min = this.date_display(axis_min, true, false, false, false, false);
+    var year_max = this.date_display(axis_max, true, false, false, false, false);
+
+    if (show_date) {
+        return (year_max !== year_min) ? (year_min + " – " + year_max) : year_min;
+    }
+
+    var date_min = this.date_display(axis_min, false, true, true, false, false);
+    var date_max = this.date_display(axis_max, false, true, true, false, false);
+
+    if (year_max !== year_min) {
+        return date_min + " " + year_min + " – " + date_max + " " + year_max;
+    } else if (date_max !== date_min) {
+        return date_min + " – " + date_max + " " + year_max;
+    } else {
+        return date_min + " " + year_min;
+    }
+};
+
+/**
+ * append_to_label - Append a description of the span of dates covered by this axis to the axis's label
+ * @param label_suffix {?string} - The description to append, or null if none is needed
+ */
+JSPlot_TickingTimestamp.prototype.append_to_label = function (label_suffix) {
+    if (label_suffix === null) return;
+
+    if ((this.axis.workspace.labelFinal === null) || (this.axis.workspace.labelFinal.length === 0)) {
+        this.axis.workspace.labelFinal = label_suffix;
+    } else {
+        this.axis.workspace.labelFinal += ", within " + label_suffix;
     }
 };
 
@@ -435,7 +473,8 @@ JSPlot_TickingTimestamp.prototype.date_display = function (timestamp, include_ye
         output += ":" + padStr(date[5].toFixed(0));
     }
 
-    return output
+    // Remove the space left after the last item, so that labels are centred on their ticks
+    return output.trim();
 }
 
 /**
