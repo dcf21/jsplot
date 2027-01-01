@@ -120,16 +120,18 @@ JSPlot_TickingTimestamp.prototype.process = function () {
             axis_max_data = this.calendar_to_timestamp(calendar_date_max[0], calendar_date_max[1], 1, 0, 0, 0);
 
         } else {
-            // For spans shorter than 3 months round outwards to some appropriate interval
+            // For spans shorter than 3 months, we round axis range outwards to a multiple of the longest acceptable
+            // interval which is no more than a fifth of the span, so that little blank space is added. Never round to
+            // more than a day, since multiples of several days do not fall on any particular dates.
+            var rounding = this.acceptable_intervals[0];
             for (var i = 0; i < this.acceptable_intervals.length; i++) {
-                if (this.acceptable_intervals[i] > Math.abs(axis_max_data - axis_min_data)) {
-                    break;
+                if (this.acceptable_intervals[i] <= Math.min(data_span / 5, 86400)) {
+                    rounding = this.acceptable_intervals[i];
                 }
             }
-            i = Math.min(0, i - 2);
 
-            axis_min_data = Math.floor(axis_min_data / this.acceptable_intervals[i]) * this.acceptable_intervals[i];
-            axis_max_data = Math.ceil(axis_max_data / this.acceptable_intervals[i]) * this.acceptable_intervals[i];
+            axis_min_data = Math.floor(axis_min_data / rounding) * rounding;
+            axis_max_data = Math.ceil(axis_max_data / rounding) * rounding;
         }
 
         // Set final range of axis
