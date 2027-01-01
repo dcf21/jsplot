@@ -4,7 +4,7 @@
   "authors": [
     "Dominic Ford <dcf21-git@dcford.org.uk>"
   ],
-  "license": "MIT",
+  "license": "GPL-3.0-or-later",
   "homepage": "https://jsplot.dcford.org.uk",
   "ignore": [
     "**/.*",
