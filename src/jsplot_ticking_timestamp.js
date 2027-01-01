@@ -98,7 +98,13 @@ JSPlot_TickingTimestamp.prototype.process = function () {
             var calendar_date_max = this.timestamp_to_calendar(axis_max_data);
 
             axis_min_data = this.calendar_to_timestamp(calendar_date_min[0], 1, 1, 0, 0, 0);
-            axis_max_data = this.calendar_to_timestamp(calendar_date_max[0], 1, 1, 0, 0, 0);
+
+            // Unless the data ends exactly at the start of a year, extend the axis to the start of the following year
+            var final_year_start = this.calendar_to_timestamp(calendar_date_max[0], 1, 1, 0, 0, 0);
+            if (final_year_start < axis_max_data) {
+                final_year_start = this.calendar_to_timestamp(calendar_date_max[0] + 1, 1, 1, 0, 0, 0);
+            }
+            axis_max_data = final_year_start;
         } else if (data_span > 90 * 86400) {
             // For spans longer than 3 months, we round axis range outwards to encompass a whole number of months
             calendar_date_min = this.timestamp_to_calendar(axis_min_data);
@@ -162,7 +168,7 @@ JSPlot_TickingTimestamp.prototype.process = function () {
             // If a tick scheme has been specified via min, max and step, use that scheme
             if (tick_list.tickStep !== null) {
                 var axis_min = Math.min(self.axis.workspace.minFinal, self.axis.workspace.maxFinal);
-                var axis_max = Math.min(self.axis.workspace.minFinal, self.axis.workspace.maxFinal);
+                var axis_max = Math.max(self.axis.workspace.minFinal, self.axis.workspace.maxFinal);
 
                 var ticks_min = tick_list.tickMin;
                 if (ticks_min < axis_min) {
