@@ -139,26 +139,12 @@ JSPlot_TickingNumericLogarithmic.prototype.process = function () {
                 var axis_min = Math.min(self.axis.workspace.minFinal, self.axis.workspace.maxFinal);
                 var axis_max = Math.max(self.axis.workspace.minFinal, self.axis.workspace.maxFinal);
 
-                var ticks_min = tick_list.tickMin;
-                if (ticks_min < axis_min) {
-                    ticks_min *= Math.exp(Math.ceil(Math.log(axis_min / ticks_min) / Math.log(tick_list.tickStep)) *
-                        Math.log(tick_list.tickStep));
-                }
-
-                // Create a maximum of 100 ticks
-                for (var count = 0; count < 100; count++) {
-                    var tick_pos = ticks_min * Math.pow(tick_list.tickStep, count);
-
-                    // Stop if we've exceeded axis range
-                    if (tick_pos > axis_max) {
-                        break;
-                    }
-
-                    // Add tick
+                // Add ticks
+                $.each(tick_list.fixed_step_positions(axis_min, axis_max, true), function (tick_index, tick_pos) {
                     self.axis.workspace.tickListFinal[tick_level].push(
                         [tick_pos, linear_ticker.numeric_display(tick_pos)]
                     );
-                }
+                });
 
                 // Finished
                 return;

@@ -125,34 +125,12 @@ JSPlot_TickingNumericLinear.prototype.process = function () {
                 var axis_min = Math.min(self.axis.workspace.minFinal, self.axis.workspace.maxFinal);
                 var axis_max = Math.max(self.axis.workspace.minFinal, self.axis.workspace.maxFinal);
 
-                // If the user did not choose a first tick, use multiples of the step
-                var ticks_min = tick_list.tickMin;
-                if (ticks_min === null) {
-                    ticks_min = Math.ceil(axis_min / tick_list.tickStep) * tick_list.tickStep;
-                }
-                if (ticks_min < axis_min) {
-                    ticks_min += Math.ceil((axis_min - ticks_min) / tick_list.tickStep) * tick_list.tickStep;
-                }
-
-                // Create a maximum of 100 ticks
-                for (var count = 0; count < 100; count++) {
-                    var tick_pos = ticks_min + count * tick_list.tickStep;
-
-                    // Stop if we've exceeded axis range
-                    if (tick_pos > axis_max) {
-                        break;
-                    }
-
-                    // Ensure ticks at zero display correctly
-                    if (Math.abs(tick_pos) < tick_list.tickStep * 1e-12) {
-                        tick_pos = 0;
-                    }
-
-                    // Add tick
+                // Add ticks
+                $.each(tick_list.fixed_step_positions(axis_min, axis_max, false), function (tick_index, tick_pos) {
                     self.axis.workspace.tickListFinal[tick_level].push(
                         [tick_pos, self.numeric_display(tick_pos)]
                     );
-                }
+                });
 
                 // Finished
                 return;

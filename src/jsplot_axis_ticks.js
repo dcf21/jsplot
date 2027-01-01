@@ -68,3 +68,50 @@ JSPlot_AxisTics.prototype.configure = function (settings) {
         }
     });
 };
+
+/**
+ * fixed_step_positions - Return the positions of ticks which are placed at a fixed interval, as specified by the settings
+ * tickStep, tickMin and tickMax
+ * @param axis_min {number} - The lowest value on the axis
+ * @param axis_max {number} - The highest value on the axis
+ * @param logarithmic {boolean} - If true, each tick is at <tickStep> times the value of the previous one
+ * @returns {Array<number>} - The positions of the ticks, in ascending order
+ */
+JSPlot_AxisTics.prototype.fixed_step_positions = function (axis_min, axis_max, logarithmic) {
+    var step = this.tickStep;
+    var output = [];
+
+    // Reject steps which do not advance along the axis
+    if (!(step > (logarithmic ? 1 : 0))) return output;
+    if (logarithmic && ((!(axis_min > 0)) || ((this.tickMin !== null) && (!(this.tickMin > 0))))) return output;
+
+    // Measure positions in steps from the first tick. If the user did not choose a first tick, use multiples (or powers)
+    // of the step.
+    var origin = (this.tickMin !== null) ? this.tickMin : (logarithmic ? 1 : 0);
+    var steps_from_origin = function (value) {
+        return logarithmic ? (Math.log(value / origin) / Math.log(step)) : ((value - origin) / step);
+    };
+
+    // Allow for rounding errors, so that ticks are not lost from the ends of the axis
+    var tolerance = 1e-9;
+    var first = Math.ceil(steps_from_origin(axis_min) - tolerance);
+    var last = Math.floor(steps_from_origin(axis_max) + tolerance);
+
+    // Do not place ticks before tickMin, or after tickMax
+    if (this.tickMin !== null) first = Math.max(first, 0);
+    if (this.tickMax !== null) {
+        if (logarithmic && (!(this.tickMax > 0))) return output;
+        last = Math.min(last, Math.floor(steps_from_origin(this.tickMax) + tolerance));
+    }
+
+    // Create a maximum of 100 ticks
+    for (var count = first; (count <= last) && (output.length < 100); count++) {
+        var position = logarithmic ? (origin * Math.pow(step, count)) : (origin + count * step);
+
+        // Ensure ticks at zero display correctly
+        if ((!logarithmic) && (Math.abs(position) < step * 1e-12)) position = 0;
+
+        output.push(position);
+    }
+    return output;
+};

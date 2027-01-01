@@ -69,16 +69,18 @@ function api_jsplot_axistics($this_url)
             <td class="code">tickMin</td>
             <td>Number</td>
             <td>
-                The numerical value at which to place the leftmost tick along the axis.
-                Set to <span class="code">null</span> (default) to enabled automatic tick placement.
+                The numerical value at which to place the leftmost tick along the axis. This is only used if
+                <span class="code">tickStep</span> is also set. If not set, ticks are placed at multiples (linear axes) or
+                powers (logarithmic axes) of <span class="code">tickStep</span>.
             </td>
         </tr>
         <tr>
             <td class="code">tickMax</td>
             <td>Number</td>
             <td>
-                The numerical value at which to place the rightmost tick along the axis.
-                Set to <span class="code">null</span> (default) to enabled automatic tick placement.
+                The numerical value at which to place the rightmost tick along the axis. This is only used if
+                <span class="code">tickStep</span> is also set. No ticks are placed beyond this value. If not set, ticks
+                continue to the end of the axis.
             </td>
         </tr>
         <tr>

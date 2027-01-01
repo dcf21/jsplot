@@ -340,21 +340,8 @@ JSPlot_TickingTimestamp.prototype.fixed_step_ticking = function (tick_level, tic
     var axis_min = Math.min(this.axis.workspace.minFinal, this.axis.workspace.maxFinal);
     var axis_max = Math.max(this.axis.workspace.minFinal, this.axis.workspace.maxFinal);
 
-    // Find the first tick on the axis. If the user did not choose a first tick, use multiples of the step.
-    var ticks_min = (tick_list.tickMin === null) ? Math.ceil(axis_min / step) * step : tick_list.tickMin;
-    if (ticks_min < axis_min) {
-        ticks_min += Math.ceil((axis_min - ticks_min) / step) * step;
-    }
-
-    // Create a maximum of 100 ticks
-    var positions = [];
-    for (var count = 0; count < 100; count++) {
-        var tick_pos = ticks_min + count * step;
-
-        // Stop if we've exceeded axis range
-        if (tick_pos > axis_max) break;
-        positions.push(tick_pos);
-    }
+    // Find the positions of the ticks
+    var positions = tick_list.fixed_step_positions(axis_min, axis_max, false);
     if (positions.length === 0) return;
 
     // Work out which parts of the date and time are needed to label these ticks
